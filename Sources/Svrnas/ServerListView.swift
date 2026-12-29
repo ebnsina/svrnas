@@ -10,21 +10,31 @@ struct ServerListView: View {
 
   var body: some View {
     HStack(spacing: 8) {
+      Image(systemName: "magnifyingglass")
+        .foregroundStyle(.secondary)
+        .accessibilityHidden(true)
       TextField("Find a server", text: $model.query)
-        .textFieldStyle(.roundedBorder)
-        .controlSize(.large)
+        .textFieldStyle(.plain)
         .focused($searchFocused)
         .onKeyPress(.downArrow) { model.moveSelection(by: 1); return .handled }
         .onKeyPress(.upArrow) { model.moveSelection(by: -1); return .handled }
         .onSubmit(model.connectSelected)
-      Button { model.edit(nil) } label: { Image(systemName: "plus") }
-        .controlSize(.large)
-        .keyboardShortcut("n")
-        .help("Add a server")
-        .accessibilityLabel("Add a server")
+      Button { model.edit(nil) } label: {
+        Image(systemName: "plus")
+          .foregroundStyle(.secondary)
+          .frame(width: 28, height: 28)
+          .contentShape(.rect)
+      }
+      .buttonStyle(.plain)
+      .keyboardShortcut("n")
+      .help("Add a server")
+      .accessibilityLabel("Add a server")
     }
-    .onAppear { searchFocused = true }
-    .onChange(of: model.openCount) { searchFocused = true }
+    .font(.system(size: 16))
+    .padding(.leading, 8)
+    .padding(.trailing, 4)
+    .onAppear(perform: focusSearch)
+    .onChange(of: model.openCount, focusSearch)
 
     ErrorText(message: model.store.loadError?.message ?? model.error)
 
@@ -36,11 +46,17 @@ struct ServerListView: View {
     footer
   }
 
+  // Reopening the panel gives the keyboard to the first control macOS picks, so take it back once that is done.
+  private func focusSearch() {
+    searchFocused = false
+    Task { searchFocused = true }
+  }
+
   private var footer: some View {
     HStack {
       if !model.store.servers.isEmpty {
         Text("^[\(model.store.servers.count) server](inflect: true)")
-          .font(.callout)
+          .font(.caption)
           .foregroundStyle(.secondary)
       }
       Spacer()
@@ -50,7 +66,7 @@ struct ServerListView: View {
         Button("About Svrnas") { model.showingAbout = true }
         Button("Quit Svrnas") { NSApp.terminate(nil) }
       } label: {
-        Image(systemName: "gearshape")
+        Image(systemName: "gearshape").foregroundStyle(.secondary)
       }
       .menuStyle(.borderlessButton)
       .menuIndicator(.hidden)
@@ -58,7 +74,7 @@ struct ServerListView: View {
       .help("Settings")
       .accessibilityLabel("Settings")
     }
-    .padding(.horizontal, 4)
+    .padding(.horizontal, 8)
   }
 
   @ViewBuilder private var emptyState: some View {
@@ -94,10 +110,10 @@ struct ServerListView: View {
             ServerRow(
               server: server, isSelected: index == model.selection,
               isConnecting: model.connecting == server.id,
-              connect: { model.connect(server) }, edit: { model.edit(server) }
+              connect: { model.connect(server) }, edit: { model.edit(server) },
+              select: { model.selection = index }
             )
             .frame(height: rowHeight)
-            .onHover { if $0 { model.selection = index } }
           }
         }
       }
@@ -117,16 +133,18 @@ private struct ServerRow: View {
   let isConnecting: Bool
   let connect: () -> Void
   let edit: () -> Void
+  let select: () -> Void
+  @FocusState private var isFocused: Bool
 
   var body: some View {
     HStack(spacing: 4) {
       Button(action: connect) {
         HStack(spacing: 10) {
           ServerTile(server: server)
-          VStack(alignment: .leading, spacing: 2) {
-            Text(server.name).fontWeight(.semibold)
+          VStack(alignment: .leading, spacing: 1) {
+            Text(server.name).font(.system(size: 14, weight: .medium))
             Text(verbatim: "\(server.username)@\(server.address)")
-              .font(.callout)
+              .font(.system(size: 12))
               .foregroundStyle(.secondary)
           }
           .lineLimit(1)
@@ -134,15 +152,18 @@ private struct ServerRow: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .contentShape(.rect)
       }
+      // The row's highlight follows the keyboard, so the system's frame around part of it isn't needed.
+      .focused($isFocused)
+      .focusEffectDisabled()
       .accessibilityLabel("Connect to \(server.name)")
+      .accessibilityAction(named: "Edit", edit)
 
       if isConnecting {
         ProgressView().controlSize(.small).frame(width: 28)
-      } else {
-        // Quiet until its row is selected, but always there for the mouse and VoiceOver.
+      } else if isSelected {
         Button(action: edit) {
           Image(systemName: "pencil")
-            .foregroundStyle(isSelected ? .secondary : .quaternary)
+            .foregroundStyle(.secondary)
             .frame(width: 28, height: 28)
             .contentShape(.rect)
         }
@@ -152,8 +173,13 @@ private struct ServerRow: View {
     }
     .buttonStyle(.plain)
     .padding(.horizontal, 8)
-    .background(
-      isSelected ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 10))
+    .background(.primary.opacity(isSelected ? 0.09 : 0), in: .rect(cornerRadius: 10))
+    .onHover { if $0 { select() } }
+    .onChange(of: isFocused) { if isFocused { select() } }
+    .contextMenu {
+      Button("Connect", action: connect)
+      Button("Edit…", action: edit)
+    }
   }
 }
 

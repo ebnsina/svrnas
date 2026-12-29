@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (Dec 29, 2026)
+
+- A calmer list: an open search line, softer highlight, and no cut-off focus frame around a server.
+- Opening the panel always puts the keyboard in the search field.
+
 ## 1.3.0 (Dec 29, 2026)
 
 - A new icon: a smiling little server, in the top bar and on the app.
