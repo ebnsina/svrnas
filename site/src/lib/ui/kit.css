@@ -1,0 +1,556 @@
+/* Tokens. Everything visual is set here. */
+:root {
+	color-scheme: light dark;
+
+	--kit-bg: light-dark(#ffffff, #111112);
+	--kit-surface: light-dark(#ffffff, #19191b);
+	--kit-fill: light-dark(#f0f0f0, #27272a);
+	--kit-ink: light-dark(#111111, #f4f4f4);
+	--kit-ink-muted: light-dark(#5e5e5e, #a6a6a9);
+	--kit-on-ink: light-dark(#ffffff, #111112);
+	/* What people act on: main buttons, checks, sliders, progress and the focus ring.
+	   For a ready color, put data-accent="blue" on the html element. The presets are below. */
+	--kit-accent: var(--kit-ink);
+	--kit-accent-active: color-mix(in srgb, var(--kit-ink) 86%, var(--kit-bg));
+	--kit-on-accent: var(--kit-on-ink);
+	/* Where a thin line is all there is to see: borders, progress and the focus ring (3:1).
+	   Only a very light accent needs a darker one. */
+	--kit-accent-edge: var(--kit-accent);
+	/* What is current or chosen: the page you are on, a picked chip, a tag, an avatar. */
+	--kit-accent-fill: var(--kit-fill);
+	--kit-accent-ink: var(--kit-ink);
+	/* Something is wrong: the message, the field around it and its focus ring. */
+	--kit-danger: light-dark(#c81e1e, #f87171);
+	--kit-on-danger: var(--kit-on-ink);
+	/* What kind of news it is, the same in every theme. Each reads at 4.5:1 on its own light tint. */
+	--kit-info: light-dark(#1d4ed8, #8ab4ff);
+	--kit-success: light-dark(#146c38, #62d394);
+	--kit-warning: light-dark(#8a4f00, #f2b84b);
+	/* The lines and bars of a chart, in this order. The third is faint: charts say it in words too. */
+	--kit-series-1: var(--kit-accent-edge);
+	--kit-series-2: var(--kit-control);
+	--kit-series-3: light-dark(#c4c4c4, #55555b);
+	--kit-raised: light-dark(#ffffff, #3d3d42);
+	--kit-line: light-dark(#e6e6e6, #2e2e32);
+	/* Only for empty checkboxes and switches, where the edge is all there is to see (3:1). */
+	--kit-control: light-dark(#8f8f8f, #77777c);
+	--kit-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.65));
+	/* Around whatever has keyboard focus, always 2px away from it. */
+	--kit-ring: 2px solid var(--kit-accent-edge);
+	--kit-selection: var(--kit-accent);
+	--kit-on-selection: var(--kit-on-accent);
+	--kit-shadow: 0 12px 32px -8px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.7));
+
+	/* Set this one. Each size below takes its share of it, up to a limit that keeps its shape. */
+	--kit-radius: 0px;
+	--kit-radius-mark: min(var(--kit-radius) * 0.4, 5px);
+	--kit-radius-small: min(var(--kit-radius) * 0.8, 10px);
+	--kit-radius-control: min(var(--kit-radius), 20px);
+	--kit-radius-layer: min(var(--kit-radius), 14px);
+	--kit-radius-panel: min(var(--kit-radius) * 1.25, 20px);
+
+	/* Buttons, fields and rows. Both grow for fingers, below. */
+	--kit-height: 2.5rem;
+	--kit-row: 2.25rem;
+	/* Beside the words in a field, a button or a row, and between them and an icon or a label. */
+	--kit-pad: 0.75rem;
+	--kit-gap: 0.5rem;
+	/* What people type, the same as in a select. With a finger it is 16px: smaller, and iPhones zoom in. */
+	--kit-field-text: 0.875rem;
+
+	--kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Passes its target by a hair, then settles. Used for anything that moves. */
+	--kit-spring: cubic-bezier(0.25, 1.15, 0.4, 1);
+	--kit-settle: 480ms;
+	--kit-press: 120ms;
+	--kit-fast: 160ms;
+	--kit-base: 240ms;
+	--kit-slow: 400ms;
+
+	--ui-background: var(--kit-surface);
+	--ui-foreground: var(--kit-ink);
+	--ui-muted: var(--kit-fill);
+	--ui-muted-foreground: var(--kit-ink-muted);
+	--ui-border: var(--kit-line);
+	--ui-input: var(--kit-line);
+	--ui-primary: var(--kit-accent);
+	--ui-primary-foreground: var(--kit-on-accent);
+	--ui-ring: var(--kit-accent-edge);
+	--ui-ring-border: var(--kit-accent-edge);
+	--ui-overlay: var(--kit-overlay);
+	--ui-radius: var(--kit-radius-small);
+}
+
+/* How big everything is. Every size here is in rem, so one text size moves them all: text, icons, fields and gaps.
+   Put data-density="compact" or "roomy" on the html element. Fingers get no compact: things would be hard to press. */
+@media not (pointer: coarse) {
+	html[data-density='compact'] {
+		font-size: 93.75%;
+	}
+}
+
+html[data-density='roomy'] {
+	font-size: 112.5%;
+}
+
+/* The true spring. Browsers from before 2024 keep the curve above, or they'd drop the animation. */
+@supports (transition-timing-function: linear(0, 1)) {
+	:root {
+		--kit-spring: linear(
+			0, 0.044, 0.15, 0.287, 0.431, 0.569, 0.691, 0.793, 0.874, 0.936, 0.98, 1.009, 1.027, 1.036,
+			1.038, 1.037, 1.033, 1.028, 1.022, 1.017, 1.012, 1.008, 1.005, 1.003, 1.001, 1
+		);
+	}
+}
+
+@media (pointer: coarse) {
+	:root {
+		--kit-height: 2.75rem;
+		--kit-row: 2.75rem;
+		--kit-field-text: 1rem !important;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--kit-line: var(--kit-ink);
+		--kit-control: var(--kit-ink);
+	}
+}
+
+/* Each passes 4.5:1 with its text, and its edge 3:1 against every background here, in light and dark. */
+[data-accent] {
+	--kit-series-3: var(--kit-ink);
+	--kit-accent-active: color-mix(in srgb, var(--kit-accent) 88%, #000);
+	--kit-on-accent: #ffffff;
+	--kit-accent-fill: light-dark(
+		color-mix(in srgb, var(--kit-accent) 10%, var(--kit-surface)),
+		color-mix(in srgb, var(--kit-accent) 22%, var(--kit-surface))
+	);
+	--kit-accent-ink: light-dark(
+		color-mix(in srgb, var(--kit-accent) 85%, #000),
+		color-mix(in srgb, var(--kit-accent) 50%, #fff)
+	);
+}
+
+[data-accent='blue'] {
+	--kit-accent: light-dark(#2563eb, #2f6bf0);
+}
+
+[data-accent='violet'] {
+	--kit-accent: light-dark(#6d28d9, #8250eb);
+}
+
+[data-accent='pink'] {
+	--kit-accent: light-dark(#be185d, #d42a70);
+}
+
+[data-accent='orange'] {
+	--kit-accent: light-dark(#c2410c, #c9480f);
+}
+
+[data-accent='emerald'] {
+	--kit-accent: light-dark(#047857, #048060);
+}
+
+[data-accent='sky'] {
+	--kit-accent: light-dark(#0369a1, #0a76b3);
+}
+
+[data-accent='lime'] {
+	--kit-accent: #a3e635;
+	--kit-on-accent: #111111;
+	--kit-accent-edge: light-dark(#5a9a00, #a3e635);
+	--kit-accent-fill: light-dark(
+		color-mix(in srgb, var(--kit-accent) 35%, var(--kit-surface)),
+		color-mix(in srgb, var(--kit-accent) 22%, var(--kit-surface))
+	);
+	--kit-accent-ink: light-dark(#2f4a0c, color-mix(in srgb, var(--kit-accent) 50%, #fff));
+}
+
+[data-theme='light'] {
+	color-scheme: light;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+::selection {
+	background: var(--kit-selection);
+	color: var(--kit-on-selection);
+}
+
+.kit-button,
+.kit-tab,
+.kit-group-item,
+.kit-number-step,
+.kit-touch {
+	/* Quick taps never zoom the page, and phones don't flash a gray box over the press effect. */
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	/* Dragging across a page selects its text, not its controls. */
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* For a small button: looks the same, but a finger gets 44px to hit. */
+.kit-touch {
+	position: relative;
+}
+
+@media (pointer: coarse) {
+	.kit-touch::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100%;
+		min-width: 2.75rem;
+		height: 2.75rem;
+		translate: -50% -50%;
+	}
+}
+
+.kit-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--kit-gap);
+	height: var(--kit-height);
+	padding: 0 calc(var(--kit-pad) + 0.25rem);
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		scale var(--kit-press) var(--kit-ease),
+		background-color var(--kit-press) ease;
+}
+
+.kit-button.solid {
+	border-color: transparent;
+	background: var(--kit-accent);
+	color: var(--kit-on-accent);
+}
+
+.kit-button.danger {
+	border-color: transparent;
+	background: var(--kit-danger);
+	color: var(--kit-on-danger);
+}
+
+.kit-button.soft {
+	border-color: transparent;
+	background: var(--kit-accent-fill);
+	color: var(--kit-accent-ink);
+}
+
+.kit-button.ghost,
+.kit-button.link {
+	border-color: transparent;
+	background: transparent;
+}
+
+.kit-button.link {
+	padding: 0 0.25rem;
+	color: var(--kit-accent-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--kit-control);
+	text-underline-offset: 0.25em;
+}
+
+.kit-button.small {
+	height: calc(var(--kit-height) - 0.5rem);
+	padding: 0 var(--kit-pad);
+	/* The same corner on less height would make a pill of it. */
+	border-radius: calc(var(--kit-radius-control) * 0.7);
+	font-size: 0.8125rem;
+}
+
+.kit-button.large {
+	height: calc(var(--kit-height) + 0.5rem);
+	padding: 0 calc(var(--kit-pad) + 0.5rem);
+	border-radius: calc(var(--kit-radius-control) * 1.15);
+	font-size: 1rem;
+}
+
+/* For a single icon. */
+/* Fills its place, with the words at the start. */
+.kit-button.wide {
+	justify-content: flex-start;
+	width: 100%;
+	min-width: 0;
+}
+
+.kit-button.square {
+	flex: none;
+	/* The headless library gives a lone icon a width of its own. */
+	width: auto;
+	aspect-ratio: 1;
+	padding: 0;
+}
+
+.kit-button:is(:disabled, [data-disabled]) {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.kit-button:active:not(:disabled, [data-disabled], [data-pending]) {
+	scale: 0.97;
+}
+
+.kit-button:focus-visible {
+	outline: var(--kit-ring);
+	outline-offset: 2px;
+}
+
+/* The same shade for a button under the pointer and one whose menu is open. */
+.kit-button[aria-haspopup][aria-expanded='true'] {
+	background: var(--active);
+}
+
+.kit-button {
+	--active: var(--kit-fill);
+
+	&.solid {
+		--active: var(--kit-accent-active);
+	}
+
+	&.danger {
+		--active: color-mix(in srgb, var(--kit-danger) 86%, var(--kit-ink));
+	}
+
+	&.soft {
+		--active: color-mix(in srgb, var(--kit-accent-ink) 8%, var(--kit-accent-fill));
+	}
+
+	&.link {
+		--active: transparent;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.kit-button:hover:not(:disabled, [data-disabled], [data-pending]) {
+		background: var(--active);
+
+		&.link {
+			text-decoration-color: currentColor;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kit-button:active:not(:disabled, [data-disabled], [data-pending]) {
+		scale: 1;
+	}
+}
+
+.kit-label {
+	color: var(--kit-ink);
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.kit-input {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	height: var(--kit-height);
+	padding: 0 var(--kit-pad);
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	font: inherit;
+	font-size: var(--kit-field-text);
+	font-weight: 400;
+}
+
+.kit-label > .kit-input {
+	margin-top: var(--kit-gap);
+}
+
+.kit-input:focus-visible {
+	outline: var(--kit-ring);
+	outline-offset: 2px;
+}
+
+/* A label, its control and the line under it. */
+.kit-field {
+	display: grid;
+	gap: var(--kit-gap);
+	width: 100%;
+	min-width: 0;
+}
+
+/* The frame of a text field, with room for icons and buttons beside the text. */
+.kit-box {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: var(--kit-gap);
+	width: 100%;
+	min-height: var(--kit-height);
+	padding: 0 var(--kit-pad);
+	border: 1px solid var(--kit-line);
+	border-radius: var(--kit-radius-control);
+	background: var(--kit-surface);
+	color: var(--kit-ink);
+	cursor: text;
+	transition: border-color var(--kit-press) ease;
+
+	&:has(.kit-bare:focus-visible) {
+		outline: var(--kit-ring);
+		outline-offset: 2px;
+	}
+
+	&:has(.kit-bare[data-invalid]) {
+		border-color: var(--kit-danger);
+		outline-color: var(--kit-danger);
+	}
+
+	&:has(.kit-bare:disabled) {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+}
+
+.kit-bare {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	height: calc(var(--kit-height) - 2px);
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-size: var(--kit-field-text);
+	text-overflow: ellipsis;
+
+	&::placeholder {
+		color: var(--kit-ink-muted);
+		opacity: 1;
+	}
+
+	&:disabled {
+		cursor: inherit;
+	}
+}
+
+.kit-button[aria-pressed='true'] {
+	--active: var(--kit-accent-active);
+
+	border-color: transparent;
+	background: var(--kit-accent);
+	color: var(--kit-on-accent);
+}
+
+/* For anything that scrolls: its edges fade while there is more to see that way.
+   Older browsers, iOS before 26 among them, show plain edges. */
+@property --fade-top {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --fade-bottom {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --fade-start {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --fade-end {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+/* Done after 3rem of a range too long to finish: Chrome keeps a finished fade on
+   even once the area has grown and no longer scrolls. */
+@keyframes kit-fade-top {
+	0.1%,
+	to {
+		--fade-top: 2.5rem;
+	}
+}
+
+@keyframes kit-fade-bottom {
+	from {
+		--fade-bottom: 2.5rem;
+	}
+}
+
+@keyframes kit-fade-start {
+	0.1%,
+	to {
+		--fade-start: 2.5rem;
+	}
+}
+
+@keyframes kit-fade-end {
+	from {
+		--fade-end: 2.5rem;
+	}
+}
+
+.kit-fade {
+	overflow: auto;
+	/* Keeps what you move to clear of the fade. */
+	scroll-padding: 2.5rem;
+}
+
+@supports (animation-timeline: scroll()) {
+	.kit-fade {
+		--fade-to: right;
+
+		mask-image:
+			linear-gradient(
+				transparent,
+				#000 var(--fade-top),
+				#000 calc(100% - var(--fade-bottom)),
+				transparent
+			),
+			linear-gradient(
+				to var(--fade-to),
+				transparent,
+				#000 var(--fade-start),
+				#000 calc(100% - var(--fade-end)),
+				transparent
+			);
+		mask-composite: intersect;
+		/* Scrolling drives it, but builds turn a missing duration into 0s, which breaks it. */
+		animation:
+			kit-fade-top 1s linear both,
+			kit-fade-bottom 1s linear both,
+			kit-fade-start 1s linear both,
+			kit-fade-end 1s linear both;
+		animation-timeline: scroll(self block), scroll(self block), scroll(self inline), scroll(self inline);
+		animation-range:
+			0 3000rem,
+			calc(100% - 3rem) 100%,
+			0 3000rem,
+			calc(100% - 3rem) 100%;
+	}
+
+	[dir='rtl'] .kit-fade {
+		--fade-to: left;
+	}
+}
