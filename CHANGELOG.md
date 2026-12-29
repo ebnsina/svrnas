@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.3.0 (Dec 29, 2026)
+
+- A new icon: a smiling little server, in the top bar and on the app.
+- Show in Dock: keep Svrnas in the Dock as well, where it opens in a normal window.
+- A prettier list, with a colored tile for each server.
+- An About screen.
+
+## 1.2.0 (Dec 29, 2026)
+
+- Clicking a server logs in right where you are when that pane, or another in the same tab, is at an empty prompt. A new tab opens only when none is free.
+
+## 1.1.0 (Dec 29, 2026)
+
+- Clicking a server that is already connected goes back to its tab instead of opening another.
+- Rex switches to the server's tab by itself, when Remote Control is on in Rex's settings.
+
+## 1.0.0 (Dec 29, 2026)
+
+- Save servers with a password or SSH key, and open them logged in as Rex tabs from the top bar.

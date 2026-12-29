@@ -1,0 +1,20 @@
+# Svrnas
+
+Mac top bar app (Swift, SwiftUI in an NSPopover): click a saved server, get logged in in Rex.
+
+- Test: `swift test`. Build: `scripts/build.sh`; add `--install` to replace the copy in `/Applications`.
+- `SvrnasCore` holds all logic and is tested; `Svrnas` is only the panel. No third-party packages.
+- Native app: system font and controls, not Sina UI.
+
+## Gotchas
+
+- The program has three jobs. With `SVRNAS_SERVER_ID` set, `main.swift` prints that server's password for ssh (`SSH_ASKPASS`) and exits. As `Svrnas connect <id>`, typed into a free pane, it becomes that server's ssh. Otherwise it is the app.
+- Rex saves `--env` values with the tab, so pass only the server id, never a password.
+- `SSH_ASKPASS_REQUIRE=force` sends every ssh question to the app. Only password questions are answered.
+- The app is signed ad hoc, so the Keychain sees each rebuild as a new app and may ask for access again.
+- An unreadable `~/Library/Application Support/Svrnas/servers.json` blocks saving on purpose, so it is never overwritten.
+- `mainMenu()` must stay even when no menu shows: Command-V stops working without it.
+- `rex focus` and `rex window new` change the tab on Rex's server only. The window on screen moves through the `session.select` client action, which needs Remote Control on in Rex.
+- Only a pane whose foreground program is a login shell (`-zsh`) is typed into. Keep that strict: typing into anything else sends text to a running program.
+- `Mascot.swift` draws every icon. After changing it, run `scripts/icon/build.sh` and commit `AppIcon.icns`.
+- The top bar panel and the Dock window share one `PanelModel`.

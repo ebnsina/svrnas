@@ -1,0 +1,53 @@
+# Svrnas
+
+A tiny Mac top bar app for people who use the Rex terminal: save your servers once, click one, and you're logged in.
+
+## Features
+
+- Search and connect from the top bar: type a few letters, press Enter.
+- Log in with a password or an SSH key.
+- Passwords stay in the macOS Keychain, never in a file, a command or the terminal.
+- A server whose identity has changed is refused, with a warning in the tab.
+- About 1 MB, with no third-party libraries.
+
+## Getting started
+
+Needs macOS 14 or later, Xcode and Rex.
+
+```sh
+scripts/build.sh --install
+```
+
+This builds the app, copies it to `/Applications` and opens it. To start it at login, add it in System Settings → General → Login Items.
+
+To have Rex jump straight to a server's tab, turn on Remote Control in Rex under Settings → General.
+
+## Usage
+
+Click the smiling server in the top bar. To have it in the Dock too, turn on **Show in Dock** in the settings menu (the gear). **+** (or Command-N) adds a server, the pencil edits or deletes one, and the arrow keys and Enter connect.
+
+A click goes to the first of these that fits:
+
+1. The place where that server is already connected.
+2. A pane waiting at its prompt in the tab on screen, starting with the one you're in. Anything half-typed there is cleared.
+3. A new tab. Logging out closes it; a failed connection keeps it open so you can read why.
+
+Good to know:
+
+- The first connection to a server trusts it automatically.
+- Password logins ignore `~/.ssh/config`; key logins use it.
+- Password logins don't support one-time codes.
+- macOS may ask again for Keychain access after you rebuild the app.
+
+## Development
+
+```sh
+swift test          # all tests
+scripts/build.sh    # builds dist/Svrnas.app
+scripts/icon/build.sh    # redraws AppIcon.icns after changing the mascot
+```
+
+- `Sources/SvrnasCore`: servers, storage, the ssh command and Rex.
+- `Sources/Svrnas`: the top bar panel and the Dock window.
+
+Built by Ebn Sina.
