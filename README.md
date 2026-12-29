@@ -1,5 +1,7 @@
 # Svrnas
 
+**[ebnsina.github.io/svrnas](https://ebnsina.github.io/svrnas/)**
+
 A tiny Mac top bar app for people who use the Rex terminal: save your servers once, click one, and you're logged in.
 
 ## Features
@@ -12,10 +14,10 @@ A tiny Mac top bar app for people who use the Rex terminal: save your servers on
 
 ## Getting started
 
-Needs macOS 14 or later, Xcode and Rex.
+Needs macOS 14 or later, Xcode and [Rex](https://www.superlogical.com/rex/docs/installation).
 
 ```sh
-scripts/build.sh --install
+git clone https://github.com/ebnsina/svrnas && svrnas/scripts/build.sh --install
 ```
 
 This builds the app, copies it to `/Applications` and opens it. To start it at login, add it in System Settings → General → Login Items.
@@ -48,6 +50,7 @@ scripts/icon/build.sh    # redraws AppIcon.icns after changing the mascot
 ```
 
 - `Sources/SvrnasCore`: servers, storage, the ssh command and Rex.
+- `site`: the website (SvelteKit and Sina UI). `pnpm dev`, `pnpm check` and `pnpm test` run it; pushing to `main` publishes it.
 - `Sources/Svrnas`: the top bar panel and the Dock window.
 
 Built by Ebn Sina.
