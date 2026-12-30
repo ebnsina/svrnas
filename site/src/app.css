@@ -3,51 +3,22 @@
 @import '@fontsource-variable/geist-mono';
 
 :root {
-	color-scheme: light dark;
+	color-scheme: dark;
 
 	--display: 'Anton', Impact, sans-serif;
 	--text: 'Archivo Variable', system-ui, sans-serif;
 	--code: 'Geist Mono Variable', ui-monospace, monospace;
 
-	/* One color, yellow, on a pale tint of plum or on plum itself. The ink on yellow is plum in both themes. */
-	--plum: #241a35;
+	/* Two colors: a yellow first screen and footer, and plum for everything between. */
 	--yellow: #ffd23f;
-
-	--page: light-dark(#f3f0f8, #1b1526);
-	--night: light-dark(#241a35, #2b2140);
-	--ink: light-dark(#241a35, #fbf7ff);
-	--quiet: light-dark(#625973, #b9aecb);
+	--plum: #241a35;
+	--ink: #fbf7ff;
+	--quiet: #b9aecb;
 
 	--side: clamp(1.25rem, 3.4vw, 4rem);
 	--ease: cubic-bezier(0.23, 1, 0.32, 1);
 	/* Goes a little too far and settles. For the characters and what they bring. */
 	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-:root[data-theme='light'] {
-	color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-	color-scheme: dark;
-}
-
-/* Pictures that differ between the themes: only the one for the theme in use shows. */
-:root[data-theme='light'] .dark,
-:root[data-theme='dark'] .light {
-	display: none;
-}
-
-@media (prefers-color-scheme: light) {
-	:root:not([data-theme]) .dark {
-		display: none;
-	}
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme]) .light {
-		display: none;
-	}
 }
 
 *,
@@ -57,12 +28,14 @@
 }
 
 html {
+	/* What shows when the page is pulled past its top. */
+	background: var(--yellow);
 	scroll-behavior: smooth;
 }
 
 body {
 	margin: 0;
-	background: var(--page);
+	background: var(--plum);
 	color: var(--ink);
 	font: 400 1.0625rem/1.55 var(--text);
 	-webkit-font-smoothing: antialiased;
@@ -133,8 +106,8 @@ button {
 }
 
 ::selection {
-	background: var(--plum);
-	color: var(--yellow);
+	background: #fff;
+	color: var(--plum);
 }
 
 /* motion.ts marks what is still below the screen, then lets it in. `--turn` counts turns within a group. */

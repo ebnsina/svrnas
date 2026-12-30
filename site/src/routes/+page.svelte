@@ -10,8 +10,8 @@
 
 	// Real screenshots of the app, with made-up servers.
 	const shots = [
-		{ light: 'list-light.png', dark: 'list-dark.png', alt: 'The Svrnas panel, listing four servers under a search field', height: 664 },
-		{ light: 'form-light.png', dark: 'form-dark.png', alt: 'The form for a new server: address, name, username, and a password or SSH key', height: 714 }
+		{ file: 'list.png', alt: 'The Svrnas panel, listing four servers under a search field', height: 664 },
+		{ file: 'form.png', alt: 'The form for a new server: address, name, username, and a password or SSH key', height: 714 }
 	] as const;
 
 	const data = [
@@ -77,9 +77,8 @@
 		<h2 id="app-title">This is the whole app</h2>
 		<p>One list, and one form to add to it. Type a few letters, press Enter, and you’re in.</p>
 	</div>
-	{#each shots as { light, dark, alt, height } (alt)}
-		<img class="light" src={asset(light)} {alt} width="692" {height} loading="lazy" />
-		<img class="dark" src={asset(dark)} {alt} width="692" {height} loading="lazy" />
+	{#each shots as { file, alt, height } (alt)}
+		<img src={asset(file)} {alt} width="692" {height} loading="lazy" />
 	{/each}
 </section>
 
@@ -124,10 +123,12 @@
 
 <style>
 	section {
-		padding: clamp(4.5rem, 9vw, 9rem) var(--side);
+		padding: clamp(3rem, 6vw, 6.5rem) var(--side);
 	}
 
 	.hero {
+		background: var(--yellow);
+		color: var(--plum);
 		display: flex;
 		flex-direction: column;
 		min-height: calc(100svh - 4.5rem);
@@ -168,15 +169,10 @@
 		font-size: 1rem;
 	}
 
-	.start a {
-		background: light-dark(var(--plum), var(--yellow));
-		color: light-dark(#fff, var(--plum));
-	}
-
 	.app h2,
 	.how h2,
 	.questions h2 {
-		font-size: clamp(2.25rem, 4.6vw, 4.75rem);
+		font-size: clamp(2.75rem, 6.4vw, 7.5rem);
 	}
 
 	.app {
@@ -186,8 +182,6 @@
 		gap: 2.5rem;
 		/* The screenshots tilt past the edge as they swing in. */
 		overflow-x: clip;
-		background: var(--yellow);
-		color: var(--plum);
 	}
 
 	.app p {
@@ -206,8 +200,7 @@
 		gap: clamp(3rem, 5vw, 5rem);
 	}
 
-	.facts > div,
-	.questions {
+	.facts > div {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
 		align-items: start;
@@ -222,27 +215,32 @@
 	}
 
 	.facts p {
+		color: var(--quiet);
 		max-width: 46ch;
 		font-size: 1.25rem;
 	}
 
 	.facts .lead {
+		color: var(--ink);
 		max-width: 22em;
 		margin-bottom: 0.625rem;
-		font: 400 clamp(1.75rem, 3.6vw, 3.75rem) / 1.12 var(--display);
+		font: 400 clamp(1.875rem, 4.2vw, 4.75rem) / 1.12 var(--display);
 		text-wrap: balance;
 	}
 
 	.how {
 		display: grid;
 		gap: 2.5rem;
-		background: var(--night);
-		color: #fff;
+	}
+
+	.questions {
+		display: grid;
+		gap: 2.5rem;
 	}
 
 	dl {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
 		gap: 2.5rem 3rem;
 		margin: 0;
 	}
@@ -264,11 +262,10 @@
 		gap: 1.5rem;
 		overflow: hidden;
 		padding-bottom: 0;
-		background: var(--yellow);
-		color: var(--plum);
 	}
 
 	.closing h2 {
+		color: var(--yellow);
 		font-size: clamp(3.25rem, 9.6vw, 11rem);
 	}
 
@@ -319,7 +316,7 @@
 				animation-range: entry 0% cover 45%;
 			}
 
-			img:nth-of-type(n + 3) {
+			img:nth-of-type(2) {
 				--from: -10deg;
 				--far: 22rem;
 			}
@@ -368,9 +365,7 @@
 	}
 
 	@media (max-width: 48rem) {
-		.facts > div,
-		.questions,
-		dl {
+		.facts > div {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

@@ -29,16 +29,14 @@
 		align-content: center;
 		justify-items: center;
 		gap: 1rem;
-		min-height: 60dvh;
+		min-height: calc(100dvh - 10rem);
 		padding: 1.5rem;
 		text-align: center;
+		background: var(--yellow);
+		color: var(--plum);
 	}
 
 	.face {
 		width: 7rem;
-	}
-
-	p {
-		color: var(--quiet);
 	}
 </style>

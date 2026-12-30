@@ -117,13 +117,13 @@
 		list-style: none;
 	}
 
-	/* The one yellow band slides to the chosen row, and the mascot hops along. */
+	/* The one dark band slides to the chosen row, and the mascot hops along. */
 	ul::before {
 		content: '';
 		position: absolute;
 		inset: 0 0 auto;
 		height: calc(100% / var(--rows));
-		background: var(--yellow);
+		background: var(--plum);
 		translate: 0 calc(100% * var(--row));
 		transition: translate 320ms var(--ease);
 	}
@@ -144,7 +144,7 @@
 	}
 
 	.selected {
-		color: var(--plum);
+		color: var(--ink);
 	}
 
 	li button:focus-visible {
@@ -180,8 +180,8 @@
 			width: 7rem;
 			height: 3rem;
 			border-radius: 999px;
-			background: var(--plum);
-			color: #fff;
+			background: var(--yellow);
+			color: var(--plum);
 			font-weight: 600;
 			scale: 0;
 			transition: scale 200ms var(--ease);
@@ -222,8 +222,8 @@
 		gap: 2rem;
 		overflow: hidden;
 		padding: 2.25rem var(--side);
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--plum);
+		color: var(--ink);
 		clip-path: inset(
 			calc(100% * var(--row) / var(--rows)) 0 calc(100% * (var(--rows) - var(--row) - 1) / var(--rows))
 		);
@@ -241,6 +241,7 @@
 	}
 
 	.lines {
+		color: var(--yellow);
 		font: 400 clamp(1rem, 1.9vw, 1.75rem) / 1.6 var(--code);
 		letter-spacing: -0.02em;
 	}
@@ -257,6 +258,11 @@
 		display: grid;
 		justify-items: start;
 		gap: 1.5rem;
+	}
+
+	.end .solid {
+		background: var(--yellow);
+		color: var(--plum);
 	}
 
 	.end p {
@@ -310,7 +316,7 @@
 			animation: rise 700ms calc(900ms + var(--turn) * 110ms) var(--spring) backwards;
 		}
 
-		/* Logging in: the yellow fills the screen, the lines print, the mascot jumps up. */
+		/* Logging in: the dark band fills the list, the lines print, the mascot jumps up. */
 		.lines p,
 		.end {
 			opacity: 0;

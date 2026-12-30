@@ -33,11 +33,6 @@
 </section>
 
 <style>
-	section {
-		background: var(--night);
-		color: #fff;
-	}
-
 	.scene {
 		display: flex;
 		flex-direction: column;

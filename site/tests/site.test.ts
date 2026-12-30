@@ -122,12 +122,6 @@ for (const [width, height] of [
 	});
 }
 
-test('the theme is remembered', async ({ page }) => {
-	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
-	await page.reload();
-	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-});
-
 test('every link on this site leads somewhere', async ({ page, request }) => {
 	const links = await page
 		.locator('a[href]')
@@ -148,13 +142,12 @@ test('a missing page is explained', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Click a server');
 });
 
-for (const colorScheme of ['light', 'dark'] as const)
-	for (const width of [390, 1440])
-		test(`accessible and never wider than the screen: ${colorScheme}, ${width}`, async ({ page }) => {
-			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-			await page.setViewportSize({ width, height: 900 });
-			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-			await page.getByRole('button', { name: 'Blog ubuntu' }).click();
-			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-		});
+for (const width of [390, 1440])
+	test(`accessible and never wider than the screen: ${width}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width, height: 900 });
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		await page.getByRole('button', { name: 'Blog ubuntu' }).click();
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+	});

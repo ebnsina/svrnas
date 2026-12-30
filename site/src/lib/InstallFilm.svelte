@@ -86,7 +86,7 @@
 		<div class="pill"><code>git clone https://…</code><b>Copy</b></div>
 		<svg class="pointer" viewBox="0 0 24 24"><path d="M4 2 20 12l-7 1.5L9.5 20Z" fill="#fff" stroke="var(--plum)" stroke-width="1.8" stroke-linejoin="round" /></svg>
 		<div class="hero"><Character color="currentColor" /></div>
-		<img src={asset('list-light.png')} alt="" width="692" height="664" loading="lazy" />
+		<img src={asset('list.png')} alt="" width="692" height="664" loading="lazy" />
 	</div>
 </div>
 
