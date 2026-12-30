@@ -123,7 +123,6 @@
 		/* The letters sit low in their line and off its edge. */
 		translate: -0.04em -0.04em;
 		font: 400 clamp(3.5rem, min(9.4vw, 14svh), 11rem) / 1 var(--display);
-		letter-spacing: -0.02em;
 	}
 
 	.address {
@@ -193,8 +192,7 @@
 	}
 
 	.end p {
-		font: 400 clamp(2.5rem, min(6.4vw, 11svh), 7rem) / 0.95 var(--display);
-		letter-spacing: -0.02em;
+		font: 400 clamp(2.5rem, min(6.4vw, 11svh), 7rem) / 1.05 var(--display);
 	}
 
 	.terminal .face {

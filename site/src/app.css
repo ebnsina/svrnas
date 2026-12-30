@@ -1,12 +1,12 @@
-@import '@fontsource/caprasimo/400.css';
-@import '@fontsource-variable/funnel-sans';
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/archivo';
 @import '@fontsource-variable/geist-mono';
 
 :root {
 	color-scheme: light dark;
 
-	--display: 'Caprasimo', Georgia, serif;
-	--text: 'Funnel Sans Variable', system-ui, sans-serif;
+	--display: 'Anton', Impact, sans-serif;
+	--text: 'Archivo Variable', system-ui, sans-serif;
 	--code: 'Geist Mono Variable', ui-monospace, monospace;
 
 	/* Flat poster colors. Plum reads on every one of them, so it is the ink in both themes. */
@@ -83,10 +83,10 @@ p {
 h1,
 h2 {
 	font-family: var(--display);
-	/* Caprasimo has this one weight. */
+	/* Anton has this one weight. */
 	font-weight: 400;
-	line-height: 1.02;
-	letter-spacing: -0.015em;
+	line-height: 1.08;
+	letter-spacing: 0;
 	text-wrap: balance;
 }
 

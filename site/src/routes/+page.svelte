@@ -199,8 +199,7 @@
 	.facts .lead {
 		max-width: 22em;
 		margin-bottom: 0.625rem;
-		font: 400 clamp(1.75rem, 3.6vw, 3.75rem) / 1.06 var(--display);
-		letter-spacing: -0.015em;
+		font: 400 clamp(1.75rem, 3.6vw, 3.75rem) / 1.12 var(--display);
 		text-wrap: balance;
 	}
 
@@ -219,7 +218,7 @@
 	}
 
 	dt {
-		font: 400 1.3125rem/1.25 var(--display);
+		font: 400 1.4375rem/1.25 var(--display);
 	}
 
 	dd {

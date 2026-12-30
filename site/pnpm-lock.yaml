@@ -11,15 +11,15 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.1)
-      '@fontsource-variable/funnel-sans':
-        specifier: ^6.0.0
-        version: 6.0.0
+      '@fontsource-variable/archivo':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/geist-mono':
         specifier: ^6.0.1
         version: 6.0.1
-      '@fontsource/caprasimo':
-        specifier: ^6.0.0
-        version: 6.0.0
+      '@fontsource/anton':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -56,14 +56,14 @@ packages:
     peerDependencies:
       playwright-core: '>= 1.0.0'
 
-  '@fontsource-variable/funnel-sans@6.0.0':
-    resolution: {integrity: sha512-Rlcyi9vW8TyhTAjmdEKugd8e0WWBA8UXsZARHTpbGqQehP+YQdQ0Z85PtsflCwARoS76a8RHgu/WZ66Lkf3Otg==}
+  '@fontsource-variable/archivo@6.0.1':
+    resolution: {integrity: sha512-e28Wt+ngitAEXLJ71rhouPdTuZx9NPD7rN8jOwEk4Y5ptb7dkXnnK6jsU3tGoN8HcGiFSBiSwPtW4UL7CQHyXw==}
 
   '@fontsource-variable/geist-mono@6.0.1':
     resolution: {integrity: sha512-Co7agl6kVwqt2vxr8w+FNJ00PeGAwctARJOR4zEVJfQwRxIl88ZZ65CmnUhDABkdnWKF3JLh1hLUYXQCiBc8JA==}
 
-  '@fontsource/caprasimo@6.0.0':
-    resolution: {integrity: sha512-X6FgMVaQ2fHDEt0vV9VE3F3Oj5uXiePZISujB9lja93C+hukLo2iZX6/IPCyQaOSiPwtsmkfpiS8CvP2raKC5w==}
+  '@fontsource/anton@6.0.1':
+    resolution: {integrity: sha512-Q4ARCWar+8SAZU9pR9jDArUT/jvcDAvuZdZc9BcHxGLscmwXAFpMdpivMuQ9eA/sFTdXKPLs6mbZA3HGMhDrcA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -540,11 +540,11 @@ snapshots:
       axe-core: 4.14.1
       playwright-core: 1.66.1
 
-  '@fontsource-variable/funnel-sans@6.0.0': {}
+  '@fontsource-variable/archivo@6.0.1': {}
 
   '@fontsource-variable/geist-mono@6.0.1': {}
 
-  '@fontsource/caprasimo@6.0.0': {}
+  '@fontsource/anton@6.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

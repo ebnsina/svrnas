@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import font from '@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2?url';
+	import font from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 	import { asset, resolve } from '$app/paths';
 	import Logo from '#lib/Logo.svelte';
 	import { site } from '#lib/content.ts';

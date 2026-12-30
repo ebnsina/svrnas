@@ -133,7 +133,7 @@
 
 	h3 {
 		margin: 0;
-		font: 400 1.5rem/1.2 var(--display);
+		font: 400 1.625rem/1.2 var(--display);
 	}
 
 	li p {
