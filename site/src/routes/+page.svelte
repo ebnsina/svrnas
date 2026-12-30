@@ -156,6 +156,8 @@
 		grid-template-columns: minmax(0, 1fr) auto auto;
 		align-items: center;
 		gap: 2.5rem;
+		/* The screenshots tilt past the edge as they swing in. */
+		overflow-x: clip;
 		background: var(--pink);
 		color: var(--plum);
 	}
