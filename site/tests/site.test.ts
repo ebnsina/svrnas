@@ -57,11 +57,12 @@ test('scrolling types the command, then offers one click', async ({ page }) => {
 test('the install film plays once it is reached, and again on request', async ({ page }) => {
 	const now = page.locator('.film li.now');
 	await page.locator('.film .stage').scrollIntoViewIfNeeded();
-	await expect(now).toContainText('Copy the command');
-	await expect(now).toContainText('Paste it', { timeout: 5000 });
+	await expect(now).toContainText('Download');
+	await expect(now).toContainText('Drag it', { timeout: 5000 });
+	await expect(now).toContainText('Allow it', { timeout: 5000 });
 	await expect(now).toContainText('Look up', { timeout: 8000 });
 	await page.getByRole('button', { name: 'Play it again' }).click();
-	await expect(now).toContainText('Copy the command');
+	await expect(now).toContainText('Download');
 });
 
 test('without motion everything is simply there', async ({ page }) => {
@@ -77,7 +78,10 @@ for (const [width, height] of [
 	[320, 640],
 	[390, 844],
 	[844, 390],
-	[1024, 768]
+	[1024, 768],
+	[1280, 640],
+	[1512, 860],
+	[1920, 940]
 ]) {
 	test(`nothing covers or cuts off the words: ${width}x${height}`, async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -91,7 +95,9 @@ for (const [width, height] of [
 			const beside = mascot.x >= address.x + address.width || mascot.x + mascot.width <= address.x;
 			expect(beside, `the mascot covers the address of ${name}`).toBe(true);
 		}
+		const before = (await box('.hero > .stage')).height;
 		await page.getByRole('button', { name: 'Blog' }).click();
+		expect((await box('.hero > .stage')).height, 'logging in moves nothing').toBeCloseTo(before, 0);
 		const [lines, end, terminal] = [await box('.lines'), await box('.end'), await box('.terminal.open')];
 		expect(end.y).toBeGreaterThanOrEqual(lines.y + lines.height);
 		expect(end.y + end.height).toBeLessThanOrEqual(terminal.y + terminal.height);
@@ -112,6 +118,8 @@ for (const width of [320, 390, 768]) {
 for (const [width, height] of [
 	[1024, 768],
 	[1440, 900],
+	[1512, 860],
+	[1920, 940],
 	[2560, 1300]
 ]) {
 	test(`the headline and the whole list fit the first screen: ${width}x${height}`, async ({ page }) => {
@@ -131,6 +139,7 @@ test('every link on this site leads somewhere', async ({ page, request }) => {
 		expect((await request.get(link)).status(), link).toBe(200);
 		if (url.hash) await expect(page.locator(url.hash), link).toHaveCount(1);
 	}
+	await expect(page.getByRole('link', { name: 'Download for Mac' })).toHaveCount(2);
 	for (const file of ['icon.png', 'og.png', 'robots.txt', 'sitemap.xml', 'llms.txt'])
 		expect((await request.get(file)).status(), file).toBe(200);
 });

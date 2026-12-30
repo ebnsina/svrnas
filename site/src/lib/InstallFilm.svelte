@@ -2,44 +2,32 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import Character from './Character.svelte';
-	import { site } from './content.ts';
+	import Logo from './Logo.svelte';
 	import { still } from './motion.ts';
 
 	const steps = [
-		{ title: 'Copy the command', text: 'You need macOS 14 or later, Xcode and the Rex terminal.' },
-		{ title: 'Paste it into your terminal', text: 'It builds the app on your own Mac.' },
+		{ title: 'Download and unzip', text: 'Open Svrnas.zip in your Downloads folder.' },
+		{ title: 'Drag it to Applications', text: 'Then open it from there.' },
+		{
+			title: 'Allow it, just once',
+			text: 'macOS blocks it the first time. Click Done, then Open Anyway in System Settings, under Privacy & Security.'
+		},
 		{ title: 'Look up', text: 'Your new friend is in the top bar, waiting for its first server.' }
 	];
-	// The film's scenes. It rests on the last one, which is all there is without motion.
-	const COPY = 0;
-	const PASTE = 1;
-	const BUILD = 2;
-	const DONE = 3;
-	const stepOf = [0, 1, 1, 2];
-
-	let scene = $state(DONE);
-	let typed = $state(site.install.length);
+	// The film has one scene for each step. It rests on the last one, which is all there is without motion.
+	const lengths = [2600, 2400, 2400];
+	let scene = $state(steps.length - 1);
 	let stage: HTMLElement;
 	let take = 0;
 
 	async function play() {
 		const mine = ++take;
-		const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
-		scene = COPY;
-		typed = 0;
-		await wait(1900);
-		if (mine !== take) return;
-		scene = PASTE;
-		await wait(450);
-		while (mine === take && typed < site.install.length) {
-			typed += 2;
-			await wait(28);
+		for (const [index, length] of lengths.entries()) {
+			scene = index;
+			await new Promise((done) => setTimeout(done, length));
+			if (mine !== take) return;
 		}
-		await wait(350);
-		if (mine !== take) return;
-		scene = BUILD;
-		await wait(1700);
-		if (mine === take) scene = DONE;
+		scene = steps.length - 1;
 	}
 
 	onMount(() => {
@@ -64,7 +52,7 @@
 	<div>
 		<ol>
 			{#each steps as { title, text }, index (title)}
-				<li class={{ now: stepOf[scene] === index }}>
+				<li class={{ now: scene === index }}>
 					<b>{index + 1}</b>
 					<div>
 						<h3>{title}</h3>
@@ -76,15 +64,31 @@
 		<button class="again" onclick={play}>Play it again</button>
 	</div>
 
-	<div class={['stage', ['copy', 'paste', 'build', 'done'][scene]]} bind:this={stage} aria-hidden="true">
-		<div class="bar"><b>Rex</b><span>File</span><span>Edit</span><span>View</span><span class="time">9:41</span></div>
-		<div class="terminal">
-			<p>~ ❯ {site.install.slice(0, typed)}<i></i></p>
-			<p class="building"><span></span></p>
-			<p class="built">Build complete!</p>
-		</div>
-		<div class="pill"><code>git clone https://…</code><b>Copy</b></div>
+	{#snippet pointer()}
 		<svg class="pointer" viewBox="0 0 24 24"><path d="M4 2 20 12l-7 1.5L9.5 20Z" fill="#fff" stroke="var(--forest)" stroke-width="1.8" stroke-linejoin="round" /></svg>
+	{/snippet}
+
+	<div class={['stage', { done: scene === 3 }]} bind:this={stage} aria-hidden="true">
+		<div class="bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="time">9:41</span></div>
+		<div class="window">
+			{#if scene === 0}
+				<div class="button"><b>Download for Mac</b>{@render pointer()}</div>
+				<p class="loading"><span></span></p>
+				<p>Svrnas.zip</p>
+			{:else if scene === 1}
+				<div class="move">
+					<div class="app"><span><Logo /></span>Svrnas{@render pointer()}</div>
+					<div class="folder"><svg viewBox="0 0 100 100"><path d="M6 24a10 10 0 0 1 10-10h20l10 12h38a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H16A10 10 0 0 1 6 76Z" fill="var(--mint)" /></svg>Applications</div>
+				</div>
+			{:else}
+				<p class="title">Privacy & Security</p>
+				<p>“Svrnas” was blocked to protect your Mac.</p>
+				<div class="button">
+					<b>Open Anyway</b>
+					{#if scene === 2}{@render pointer()}{/if}
+				</div>
+			{/if}
+		</div>
 		<div class="hero"><Character color="currentColor" /></div>
 		<img src={asset('list.png')} alt="" width="692" height="664" loading="lazy" />
 	</div>
@@ -180,35 +184,54 @@
 		margin-inline-start: auto;
 	}
 
-	.terminal {
+	.window {
 		position: absolute;
-		inset: 38cqh 26cqw 0 5cqw;
-		padding: 3.4cqw;
+		inset: 30cqh 26cqw 0 5cqw;
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: 2.6cqw;
+		padding: 5cqw;
 		border-radius: 2cqw 2cqw 0 0;
 		background: var(--forest);
 		color: #fff;
-		font: 400 max(2.1cqw, 0.625rem) / 1.7 var(--code);
-		overflow-wrap: anywhere;
+		font-size: max(2.2cqw, 0.75rem);
 	}
 
-	.terminal i {
-		display: inline-block;
-		width: 0.6em;
-		height: 1.15em;
-		margin-inline-start: 0.2em;
+	.title {
+		font: 400 max(4cqw, 1.125rem) / 1.2 var(--display);
+	}
+
+	.button {
+		position: relative;
+	}
+
+	.button b {
+		display: block;
+		padding: 1.8cqw 3.6cqw;
+		border-radius: 10cqw;
 		background: var(--mint);
-		vertical-align: text-bottom;
+		color: var(--forest);
+		font-size: max(2.6cqw, 0.8125rem);
 	}
 
-	.building {
+	.pointer {
+		position: absolute;
+		top: 60%;
+		left: 72%;
+		width: 6cqw;
+	}
+
+	.loading {
+		align-self: stretch;
 		height: 1.4cqw;
-		margin-block: 2.4cqw 1.6cqw;
+		margin-top: 3cqw;
 		border-radius: 1cqw;
 		background: rgb(255 255 255 / 0.16);
 		overflow: hidden;
 	}
 
-	.building span {
+	.loading span {
 		display: block;
 		height: 100%;
 		border-radius: inherit;
@@ -216,43 +239,30 @@
 		transform-origin: 0 0;
 	}
 
-	.built {
-		color: var(--mint);
+	.move {
+		display: grid;
+		grid-template-columns: repeat(2, 18cqw);
+		justify-content: space-between;
+		width: 100%;
+		text-align: center;
 	}
 
-	.copy .building,
-	.paste .building,
-	.stage:not(.done) .built {
-		visibility: hidden;
+	.app {
+		position: relative;
+		z-index: 1;
 	}
 
-	.pill {
-		position: absolute;
-		top: 19cqh;
-		left: 5cqw;
-		display: flex;
-		align-items: center;
-		gap: 2.4cqw;
-		padding: 1.2cqw 1.2cqw 1.2cqw 3cqw;
-		border-radius: 10cqw;
-		background: #fff;
-		font-size: max(2.2cqw, 0.6875rem);
-		visibility: hidden;
+	.app span,
+	.folder svg {
+		display: block;
+		width: 14cqw;
+		margin: 0 auto 1.4cqw;
 	}
 
-	.pill b {
-		padding: 1cqw 2.6cqw;
-		border-radius: 10cqw;
-		background: var(--forest);
-		color: #fff;
-	}
-
-	.pointer {
-		position: absolute;
-		top: 24cqh;
-		left: 42cqw;
-		width: 5cqw;
-		visibility: hidden;
+	/* The tile needs an edge, since the window has its color. */
+	.app span {
+		border-radius: 26%;
+		outline: 0.5cqw solid var(--mint);
 	}
 
 	/* The place in the top bar it lands in. */
@@ -281,26 +291,24 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.copy .pill {
-			visibility: visible;
-			animation: pop 600ms var(--spring) both;
+		.pointer {
+			animation: point 1000ms var(--ease) both;
 		}
 
-		.copy .pill b {
-			animation: press 260ms 1250ms var(--ease);
+		.button b {
+			animation: press 260ms 1050ms var(--ease);
 		}
 
-		.copy .pointer {
-			visibility: visible;
-			animation: point 1100ms var(--ease) both;
+		.loading span {
+			animation: fill 1100ms 1250ms cubic-bezier(0.5, 0, 0.2, 1) both;
 		}
 
-		.build .building span {
-			animation: fill 1600ms cubic-bezier(0.5, 0, 0.2, 1) both;
+		.app {
+			animation: carry 900ms 1050ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
 		}
 
-		.build .terminal {
-			animation: rumble 160ms 9 linear;
+		.done .button b {
+			animation: none;
 		}
 
 		.done .hero {
@@ -312,12 +320,6 @@
 		}
 	}
 
-	@keyframes pop {
-		from {
-			scale: 0;
-		}
-	}
-
 	@keyframes press {
 		50% {
 			scale: 0.86;
@@ -326,7 +328,7 @@
 
 	@keyframes point {
 		from {
-			translate: 40cqw 50cqh;
+			translate: 24cqw 30cqh;
 		}
 	}
 
@@ -336,18 +338,23 @@
 		}
 	}
 
-	@keyframes rumble {
-		25% {
-			translate: 0.3cqw 0;
+	/* Over to the folder, and into it. */
+	@keyframes carry {
+		80% {
+			opacity: 1;
+			translate: 37cqw 0;
+			scale: 1;
 		}
 
-		75% {
-			translate: -0.3cqw 0;
+		100% {
+			opacity: 0;
+			translate: 37cqw 0;
+			scale: 0.4;
 		}
 	}
 
-	/* Out of the terminal, a squash before the jump, over the top, and into its place.
-	   White on the terminal, dark once it is over the mint. */
+	/* Out of the window, a squash before the jump, over the top, and into its place.
+	   White on the window, dark once it is over the mint. */
 	@keyframes leap {
 		0% {
 			--eye: var(--forest);
@@ -422,7 +429,7 @@
 			aspect-ratio: 1;
 		}
 
-		.terminal {
+		.window {
 			inset-inline: 4cqw 12cqw;
 		}
 	}

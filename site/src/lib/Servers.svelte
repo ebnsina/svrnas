@@ -105,11 +105,14 @@
 		position: relative;
 		flex: 1;
 		display: grid;
-		/* Room for the logged-in screen when the window is short. */
+		/* The list and the logged-in screen share one cell, so there is always room for the taller. */
+		grid-template-areas: 'both';
 		min-height: 26rem;
 	}
 
 	ul {
+		position: relative;
+		grid-area: both;
 		display: grid;
 		grid-auto-rows: 1fr;
 		margin: 0;
@@ -214,8 +217,8 @@
 
 	/* Grows out of the row that was clicked, and shrinks back into it. */
 	.terminal {
-		position: absolute;
-		inset: 0;
+		position: relative;
+		grid-area: both;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
@@ -242,7 +245,7 @@
 
 	.lines {
 		color: var(--mint);
-		font: 400 clamp(1rem, 1.9vw, 1.75rem) / 1.6 var(--code);
+		font: 400 clamp(1rem, min(1.9vw, 2.8svh), 1.75rem) / 1.6 var(--code);
 		letter-spacing: -0.02em;
 	}
 
@@ -266,7 +269,9 @@
 	}
 
 	.end p {
-		font: 400 clamp(2.5rem, min(6.4vw, 11svh), 7rem) / 1.05 var(--display);
+		font: 400 clamp(2.5rem, min(6.4vw, 8.5svh), 7rem) / 1.05 var(--display);
+		/* The words only come with the login; their room is there before. */
+		min-height: 2lh;
 	}
 
 	.terminal .face {

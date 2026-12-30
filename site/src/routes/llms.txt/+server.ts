@@ -11,7 +11,11 @@ export const GET = () =>
 
 > ${site.summary}
 
-Install (macOS 14 or later, Xcode and Rex): \`${site.install}\`
+Download (macOS 14 or later, needs Rex): ${site.download}
+
+Unzip it, drag Svrnas to Applications and open it. macOS blocks it the first time: click Done, then Open Anyway in System Settings, under Privacy & Security.
+
+Or build it, with Xcode: \`${site.install}\`
 
 ## What it does
 
