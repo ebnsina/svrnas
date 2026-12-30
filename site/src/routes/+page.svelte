@@ -164,7 +164,7 @@ Host key verification failed.</code>
 	<Wallpaper />
 	<h2 id="install-title">Give your servers <span>a home in the top bar</span></h2>
 	<p class="lede">
-		Free and open source. You need macOS 14 or later, Xcode and <a href={site.rex}>Rex</a>. Paste
+		Free, with its code on GitHub. You need macOS 14 or later, Xcode and <a href={site.rex}>Rex</a>. Paste
 		this into your terminal and it builds, installs and opens the app.
 	</p>
 	<InstallCommand />
