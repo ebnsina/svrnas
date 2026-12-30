@@ -4,6 +4,7 @@
 
 - Security: Svrnas gives a saved password only to a login it started for that server. Before, another program on your Mac could ask Svrnas for it.
 - Security: other programs can no longer load their own code into Svrnas.
+- A password you chose to show is hidden again when the panel reopens.
 
 ## 1.7.1 (Dec 30, 2026)
 
