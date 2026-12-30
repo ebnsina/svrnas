@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import Character, { type Kind } from './Character.svelte';
+	import Character from './Character.svelte';
 
 	/** The demo: a list of servers the size of the screen. A click logs in to one, as the app does. */
-	const servers: Record<'name' | 'user' | 'address' | 'color' | 'friend', string>[] = [
-		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com', color: 'var(--yellow)', friend: 'var(--coral)' },
-		{ name: 'Database', user: 'admin', address: '10.0.0.12', color: 'var(--coral)', friend: 'var(--yellow)' },
-		{ name: 'Media', user: 'ubuntu', address: 'media.example.com', color: 'var(--sky)', friend: 'var(--pink)' },
-		{ name: 'Staging', user: 'deploy', address: 'staging.example.com', color: 'var(--green)', friend: 'var(--sky)' }
+	const servers = [
+		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com', color: 'var(--yellow)' },
+		{ name: 'Database', user: 'admin', address: '10.0.0.12', color: 'var(--coral)' },
+		{ name: 'Media', user: 'ubuntu', address: 'media.example.com', color: 'var(--sky)' },
+		{ name: 'Staging', user: 'deploy', address: 'staging.example.com', color: 'var(--green)' }
 	];
-	const kind = (name: string) => name.toLowerCase() as Kind;
 	let selected = $state(0);
 	let open = $state(false);
 	let list: HTMLElement;
@@ -44,7 +43,7 @@
 <div class="stage" style:--row={selected} style:--rows={servers.length}>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<ul aria-label="Servers" inert={open} bind:this={list} {onkeydown}>
-		{#each servers as { name, user, address, color, friend }, index (name)}
+		{#each servers as { name, user, address, color }, index (name)}
 			<li style:--band={color} style:--turn={index}>
 				<button
 					class={{ selected: index === selected }}
@@ -53,7 +52,7 @@
 					onclick={() => logIn(index)}
 				>
 					<span class="name">{name}</span>
-					<span class="face"><Character kind={kind(name)} color={friend} /></span>
+					<span class="face"><Character /></span>
 					<span class="address">{user}@{address}</span>
 				</button>
 			</li>
@@ -79,7 +78,7 @@
 			<p role="status">{#if open}You’re in.<br />0 characters typed.{/if}</p>
 			<button class="solid" onclick={logOut}>Log out</button>
 		</div>
-		<span class="face"><Character kind={kind(server.name)} color={server.friend} /></span>
+		<span class="face"><Character /></span>
 	</div>
 </div>
 
@@ -88,6 +87,8 @@
 		position: relative;
 		flex: 1;
 		display: grid;
+		/* Room for the logged-in screen when the window is short. */
+		min-height: 26rem;
 		color: var(--plum);
 	}
 
@@ -135,8 +136,8 @@
 		right: 34%;
 		bottom: 0;
 		width: clamp(6.5rem, min(13vw, 19svh), 15rem);
-		/* Everyone peeks over the edge; the chosen one jumps up. */
-		translate: 0 34%;
+		/* There is one mascot: it ducks out of a row and jumps up in the next. */
+		translate: 0 110%;
 		transition: translate 260ms var(--ease);
 	}
 
@@ -213,6 +214,8 @@
 
 		li .face {
 			right: var(--side);
+			/* What the longest address leaves free. */
+			width: min(6.5rem, 100vw - 16.5rem);
 		}
 	}
 
@@ -237,7 +240,7 @@
 			animation: rise 700ms calc(900ms + var(--turn) * 110ms) var(--spring) backwards;
 		}
 
-		/* Logging in: the color fills the screen, the lines print, the friend jumps up. */
+		/* Logging in: the color fills the screen, the lines print, the mascot jumps up. */
 		.lines p,
 		.end {
 			opacity: 0;

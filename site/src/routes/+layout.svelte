@@ -96,11 +96,8 @@
 	}
 
 	.brand {
-		font: 400 1.625rem/1 var(--display);
-	}
-
-	.brand {
 		gap: 0.625rem;
+		font: 400 1.625rem/1 var(--display);
 	}
 
 	.brand span {
@@ -127,8 +124,12 @@
 	}
 
 	@media (max-width: 30rem) {
+		header {
+			column-gap: 0.5rem;
+		}
+
 		header nav {
-			gap: 0 1.125rem;
+			gap: 0 clamp(0.375rem, 10vw - 1.5rem, 1.125rem);
 		}
 	}
 </style>

@@ -56,7 +56,7 @@
 	}
 
 	code {
-		font-size: clamp(1.5rem, 5.4vw, 6rem);
+		font-size: clamp(min(1.5rem, 6.1vw), 5.4vw, 6rem);
 		letter-spacing: -0.06em;
 		line-height: 1.12;
 	}

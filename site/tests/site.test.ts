@@ -62,6 +62,35 @@ test('without motion everything is simply there', async ({ page }) => {
 	await expect(page.locator('[data-reveal]')).toHaveCount(0);
 });
 
+for (const [width, height] of [
+	[320, 640],
+	[390, 844],
+	[844, 390],
+	[1024, 768]
+]) {
+	test(`nothing covers or cuts off the words: ${width}x${height}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width, height });
+		const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+		expect((await box('header')).height, 'the header stays on one line').toBeLessThanOrEqual(80);
+		for (const name of ['Blog', 'Staging']) {
+			await page.getByRole('button', { name }).focus();
+			const address = await box('.selected .address');
+			const mascot = await box('.selected .face');
+			const beside = mascot.x >= address.x + address.width || mascot.x + mascot.width <= address.x;
+			expect(beside, `the mascot covers the address of ${name}`).toBe(true);
+		}
+		await page.getByRole('button', { name: 'Blog' }).click();
+		const [lines, end, terminal] = [await box('.lines'), await box('.end'), await box('.terminal.open')];
+		expect(end.y).toBeGreaterThanOrEqual(lines.y + lines.height);
+		expect(end.y + end.height).toBeLessThanOrEqual(terminal.y + terminal.height);
+		const command = await page
+			.locator('.command code > span')
+			.evaluateAll((parts) => Math.max(...parts.map((part) => part.getBoundingClientRect().right)));
+		expect(command).toBeLessThanOrEqual(width - 16);
+	});
+}
+
 test('the theme is remembered', async ({ page }) => {
 	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
 	await page.reload();
