@@ -10,10 +10,10 @@ final class PanelModel {
   /// The add or edit form; nil shows the list. Kept when the panel closes, so copying a password elsewhere loses nothing.
   var form: ServerForm?
   var showingAbout = false
-  var showsInDock = UserDefaults.standard.bool(forKey: "showsInDock") {
+  var placement = Placement.saved() {
     didSet {
-      UserDefaults.standard.set(showsInDock, forKey: "showsInDock")
-      dockChanged()
+      placement.save()
+      placementChanged()
     }
   }
   var error: String?
@@ -22,7 +22,7 @@ final class PanelModel {
 
   @ObservationIgnored var closePanel: () -> Void = {}
   @ObservationIgnored var showPanel: () -> Void = {}
-  @ObservationIgnored var dockChanged: () -> Void = {}
+  @ObservationIgnored var placementChanged: () -> Void = {}
   @ObservationIgnored var chooseKey: () -> String? = { nil }
 
   var results: [Server] { store.servers.filter { $0.matches(query) } }

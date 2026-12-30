@@ -52,7 +52,7 @@ export const features = [
 	{
 		icon: 'dock',
 		title: 'Top bar, Dock or both',
-		text: 'It lives in the top bar. Turn on Show in Dock to have a window too.'
+		text: 'It lives in the top bar. Prefer a normal window? Choose the Dock, or both.'
 	},
 	{
 		icon: 'feather',

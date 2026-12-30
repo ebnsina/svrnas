@@ -61,7 +61,10 @@ struct ServerListView: View {
       }
       Spacer()
       Menu {
-        Toggle("Show in Dock", isOn: $model.showsInDock)
+        Picker("Show Svrnas in", selection: $model.placement) {
+          ForEach(Placement.allCases, id: \.self) { Text($0.title) }
+        }
+        .pickerStyle(.inline)
         Divider()
         Button("About Svrnas") { model.showingAbout = true }
         Button("Quit Svrnas") { NSApp.terminate(nil) }
