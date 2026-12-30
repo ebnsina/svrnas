@@ -21,3 +21,4 @@ Mac top bar app (Swift, SwiftUI in an NSPopover): click a saved server, get logg
 - `site/` is the landing page, published to GitHub Pages from `main` by `.github/workflows/site.yml`. Its words are in `site/src/lib/content.ts` (also the source of `llms.txt`); update them with every user-facing change. `Mascot.svelte` copies the shapes in `Mascot.swift`.
 - The repo is public: no real server names, addresses or customer names in tests, docs or sample data.
 - `PastedKey` never replaces a file in `~/.ssh`, and deleting a server leaves its key file, since other tools may use it.
+- Never use `Binding($optional)` for a view that closes by setting that optional to nil: SwiftUI reads it once more and the app crashes. See `PanelView.binding(to:)`.

@@ -7,6 +7,7 @@ let package = Package(
   targets: [
     .target(name: "SvrnasCore"),
     .executableTarget(name: "Svrnas", dependencies: ["SvrnasCore"]),
+    .testTarget(name: "SvrnasTests", dependencies: ["Svrnas"]),
     .testTarget(name: "SvrnasCoreTests", dependencies: ["SvrnasCore"]),
   ]
 )
