@@ -30,6 +30,14 @@ public struct ServerForm: Equatable, Sendable {
   /// The password to store, or nil when there is none or the saved one stays.
   public var newPassword: String? { usesKey || password.isEmpty ? nil : password }
 
+  /// Only a warning, since a password may really have a space there.
+  public var passwordWarning: String? {
+    guard let password = newPassword,
+      password != password.trimmingCharacters(in: .whitespacesAndNewlines)
+    else { return nil }
+    return "This password starts or ends with a space. Remove it if it came along when you pasted."
+  }
+
   public var suggestedKeyFileName: String {
     let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
     return PastedKey.suggestedName(for: typed.isEmpty ? address : typed)

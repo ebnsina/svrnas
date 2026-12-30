@@ -5,6 +5,7 @@ struct ServerFormView: View {
   let model: PanelModel
   @Binding var form: ServerForm
   @State private var confirmingDelete = false
+  @State private var showsPassword = false
   @FocusState private var addressFocused: Bool
 
   var body: some View {
@@ -29,7 +30,7 @@ struct ServerFormView: View {
 
     if form.usesKey {
       if form.pastesKey {
-        field("Private key", switchTo: "Use a file instead") {
+        field("Private key", link: "Use a file instead", action: { form.pastesKey = false }) {
           TextEditor(text: $form.keyText)
             .font(.system(size: 11, design: .monospaced))
             .autocorrectionDisabled()
@@ -43,7 +44,7 @@ struct ServerFormView: View {
           TextField("File name", text: $form.keyFileName, prompt: Text(form.suggestedKeyFileName))
         }
       } else {
-        field("Key file", switchTo: "Paste a key instead") {
+        field("Key file", link: "Paste a key instead", action: { form.pastesKey = true }) {
           HStack {
             TextField("Key file", text: $form.keyPath, prompt: Text("~/.ssh/id_ed25519"))
             Button("Choose…") { if let path = model.chooseKey() { form.keyPath = path } }
@@ -51,10 +52,23 @@ struct ServerFormView: View {
         }
       }
     } else {
-      field("Password") {
-        SecureField(
-          "Password", text: $form.password,
-          prompt: Text(form.hasSavedPassword ? "Leave empty to keep the saved one" : ""))
+      // The saved password is never shown, so there is nothing to show until one is typed.
+      field(
+        "Password",
+        link: form.password.isEmpty ? nil : showsPassword ? "Hide password" : "Show password",
+        action: { showsPassword.toggle() }
+      ) {
+        let prompt = Text(form.hasSavedPassword ? "Leave empty to keep the saved one" : "")
+        if showsPassword {
+          TextField("Password", text: $form.password, prompt: prompt).autocorrectionDisabled()
+        } else {
+          SecureField("Password", text: $form.password, prompt: prompt)
+        }
+      }
+      if let warning = form.passwordWarning {
+        Label(warning, systemImage: "exclamationmark.triangle")
+          .font(.callout)
+          .fixedSize(horizontal: false, vertical: true)
       }
     }
 
@@ -82,16 +96,17 @@ struct ServerFormView: View {
     }
   }
 
-  /// `switchTo` adds a link that swaps between choosing a key file and pasting a key.
+  /// `link` adds a text button at the end of the label's line.
   private func field(
-    _ label: String, switchTo other: String? = nil, @ViewBuilder control: () -> some View
+    _ label: String, link: String? = nil, action: @escaping () -> Void = {},
+    @ViewBuilder control: () -> some View
   ) -> some View {
     VStack(alignment: .leading, spacing: 4) {
       HStack {
         Text(label).foregroundStyle(.secondary).accessibilityHidden(true)
-        if let other {
+        if let link {
           Spacer()
-          Button(other) { form.pastesKey.toggle() }.buttonStyle(.link)
+          Button(link, action: action).buttonStyle(.link)
         }
       }
       .font(.callout)

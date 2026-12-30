@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 (Dec 30, 2026)
+
+- Show the password you're typing or pasting, to check it before you save.
+- A warning when a password starts or ends with a space, which often comes along when pasting.
+
 ## 1.7.0 (Dec 30, 2026)
 
 - Download Svrnas from GitHub: no Xcode needed, for Apple silicon and Intel Macs.

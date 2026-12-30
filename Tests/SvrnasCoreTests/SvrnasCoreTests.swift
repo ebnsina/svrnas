@@ -67,6 +67,30 @@ private func filledForm(_ change: (inout ServerForm) -> Void = { _ in }) -> Serv
   }
 }
 
+@Suite struct PasswordWarningTests {
+  // A space pasted along with a password was hidden by the dots, and the server refused the login.
+  @Test(arguments: [" secret", "secret ", "secret\n", "\tsecret", " "])
+  func aSpaceAtEitherEndIsPointedOutButKept(password: String) throws {
+    var form = ServerForm()
+    form.address = "blog.example.com"
+    form.username = "ubuntu"
+    form.password = password
+    #expect(form.passwordWarning != nil)
+    #expect(form.newPassword == password)
+    _ = try form.validated()
+  }
+
+  @Test func otherPasswordsGetNoWarning() {
+    var form = ServerForm()
+    #expect(form.passwordWarning == nil)
+    form.password = "two words"
+    #expect(form.passwordWarning == nil)
+    form.password = "secret "
+    form.usesKey = true
+    #expect(form.passwordWarning == nil)
+  }
+}
+
 @Suite struct SearchTests {
   let server = Server(name: "Blog server", address: "10.0.0.5", username: "ubuntu")
 
