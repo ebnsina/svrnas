@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (Dec 30, 2026)
+
+- Fixed: saving or canceling a server could quit Svrnas, so its icon disappeared from the top bar.
+
 ## 1.4.0 (Dec 30, 2026)
 
 - Paste a private key when adding a server. Svrnas checks it and saves it as a file in your .ssh folder that only you can read.
