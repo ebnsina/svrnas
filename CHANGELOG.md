@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 (Dec 30, 2026)
+
+- A new mascot: a little two-layer server with two eyes, in the top bar, the Dock and About.
+
 ## 1.5.0 (Dec 30, 2026)
 
 - Choose where Svrnas lives in the settings menu: the top bar, the Dock, or both.

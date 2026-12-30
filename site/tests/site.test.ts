@@ -6,33 +6,93 @@ test.beforeEach(async ({ page }) => {
 	await page.locator('html[data-ready]').waitFor();
 });
 
-test('a click goes where the app would take it', async ({ page }) => {
-	const demo = page.getByRole('group', { name: 'Try Svrnas' });
-	const server = (name: string) => demo.getByRole('listitem').getByRole('button', { name });
-	const tabs = demo.locator('.tabs button');
-
-	await server('Blog').click();
-	await expect(demo.getByRole('status')).toContainText('logged in right there');
-	await expect(tabs).toHaveText(['Blog']);
-
-	await server('Database').click();
-	await expect(demo.getByRole('status')).toContainText('opened a new tab');
-	await expect(tabs).toHaveText(['Blog', 'Database']);
-
-	await server('Blog').click();
-	await expect(demo.getByRole('status')).toContainText('already connected');
-	await expect(tabs).toHaveText(['Blog', 'Database']);
-	await expect(tabs.first()).toHaveAttribute('aria-pressed', 'true');
-
-	await demo.getByRole('button', { name: 'Log out' }).click();
-	await expect(tabs).toHaveText(['zsh', 'Database']);
-	await tabs.last().click();
-	await demo.getByRole('button', { name: 'Log out' }).click();
-	await expect(tabs).toHaveText(['zsh']);
+test('a click logs in, and logging out goes back to the list', async ({ page }) => {
+	const terminal = page.getByRole('group', { name: 'Terminal' });
+	const row = page.getByRole('button', { name: 'Database admin' });
+	await row.click();
+	await expect(terminal).toContainText('admin@database');
+	await expect(terminal.getByRole('status')).toContainText('You’re in');
+	await terminal.getByRole('button', { name: 'Log out' }).click();
+	await expect(terminal).toBeHidden();
+	await expect(row).toBeFocused();
 });
 
+test('the list works from the keyboard', async ({ page }) => {
+	await page.getByRole('button', { name: 'Blog ubuntu' }).focus();
+	await page.keyboard.press('ArrowUp');
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('group', { name: 'Terminal' })).toContainText('ubuntu@media');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('button', { name: 'Media ubuntu' })).toBeFocused();
+});
+
+test('scrolling types the command, then offers one click', async ({ page }) => {
+	const scene = page.getByRole('region', { name: 'The same login, by hand' });
+	await expect(scene).toContainText('0 characters');
+	const scrollTo = (share: number) =>
+		scene.evaluate((node, share) => {
+			const top = node.getBoundingClientRect().top + scrollY;
+			window.scrollTo({ top: top + (node.clientHeight - innerHeight) * share, behavior: 'instant' });
+		}, share);
+	await scrollTo(0.36);
+	await expect(scene).toContainText('29 characters');
+	await scrollTo(1);
+	await expect(scene).toContainText('58 characters');
+	await expect(scene.locator('.click')).toHaveClass(/on/);
+});
+
+test('the install film plays once it is reached, and again on request', async ({ page }) => {
+	const now = page.locator('.film li.now');
+	await page.locator('.film .stage').scrollIntoViewIfNeeded();
+	await expect(now).toContainText('Copy the command');
+	await expect(now).toContainText('Paste it', { timeout: 5000 });
+	await expect(now).toContainText('Look up', { timeout: 8000 });
+	await page.getByRole('button', { name: 'Play it again' }).click();
+	await expect(now).toContainText('Copy the command');
+});
+
+test('without motion everything is simply there', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.reload();
+	await page.locator('html[data-ready]').waitFor();
+	await expect(page.getByText('58 characters')).toBeVisible();
+	await expect(page.locator('.film li.now')).toContainText('Look up');
+	await expect(page.locator('[data-reveal]')).toHaveCount(0);
+});
+
+for (const [width, height] of [
+	[320, 640],
+	[390, 844],
+	[844, 390],
+	[1024, 768]
+]) {
+	test(`nothing covers or cuts off the words: ${width}x${height}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width, height });
+		const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+		expect((await box('header')).height, 'the header stays on one line').toBeLessThanOrEqual(80);
+		for (const name of ['Blog', 'Staging']) {
+			await page.getByRole('button', { name }).focus();
+			const address = await box('.selected .address');
+			const mascot = await box('.selected .face');
+			const beside = mascot.x >= address.x + address.width || mascot.x + mascot.width <= address.x;
+			expect(beside, `the mascot covers the address of ${name}`).toBe(true);
+		}
+		await page.getByRole('button', { name: 'Blog' }).click();
+		const [lines, end, terminal] = [await box('.lines'), await box('.end'), await box('.terminal.open')];
+		expect(end.y).toBeGreaterThanOrEqual(lines.y + lines.height);
+		expect(end.y + end.height).toBeLessThanOrEqual(terminal.y + terminal.height);
+		const command = await page
+			.locator('.command code > span')
+			.evaluateAll((parts) => Math.max(...parts.map((part) => part.getBoundingClientRect().right)));
+		expect(command).toBeLessThanOrEqual(width - 16);
+	});
+}
+
 test('the theme is remembered', async ({ page }) => {
-	await page.getByRole('radio', { name: 'Dark' }).click();
+	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
 	await page.reload();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
@@ -54,7 +114,7 @@ test('a missing page is explained', async ({ page }) => {
 	await page.goto('nope');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist');
 	await page.getByRole('link', { name: 'Go to the home page' }).click();
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Log in to your servers');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Click a server');
 });
 
 for (const colorScheme of ['light', 'dark'] as const)
@@ -62,7 +122,8 @@ for (const colorScheme of ['light', 'dark'] as const)
 		test(`accessible and never wider than the screen: ${colorScheme}, ${width}`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 			await page.setViewportSize({ width, height: 900 });
-			await page.getByRole('listitem').getByRole('button', { name: 'Blog' }).click();
+			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+			await page.getByRole('button', { name: 'Blog ubuntu' }).click();
 			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 		});

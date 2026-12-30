@@ -13,51 +13,31 @@ export const site = {
 	install: 'git clone https://github.com/ebnsina/svrnas && svrnas/scripts/build.sh --install'
 };
 
-export const steps = [
+export const facts = [
 	{
-		title: 'Save a server',
-		text: 'Its address, a username, and a password or SSH key. You only do this once.'
+		title: 'Where it opens',
+		lead: 'If your prompt is free, it logs in right there.',
+		text: 'If it’s busy, you get a new tab. If you’re already logged in, you’re taken back to that tab.'
 	},
 	{
-		title: 'Click it',
-		text: 'Open the smiling server in the top bar. Type a few letters if the list is long, then press Enter.'
+		title: 'Passwords',
+		lead: 'They stay in your Mac’s Keychain.',
+		text: 'Never in a file, a command or your shell’s history.'
 	},
 	{
-		title: 'You’re in',
-		text: 'Rex comes forward, already logged in. Log out and your own prompt is back.'
-	}
-];
-
-export const features = [
-	{
-		icon: 'keychain',
-		title: 'Passwords stay in the Keychain',
-		text: 'They never go into a file, a command or your shell’s history.'
+		title: 'Keys',
+		lead: 'Paste one, and it’s saved as a file only you can read.',
+		text: 'Or choose a key file you already have.'
 	},
 	{
-		icon: 'key',
-		title: 'Password or SSH key',
-		text: 'Choose a key file or paste a key, and it’s saved in your .ssh folder for you.'
+		title: 'Strangers',
+		lead: 'If a server isn’t the one you met before, the login is refused.',
+		text: 'Your password is never sent.'
 	},
 	{
-		icon: 'shield',
-		title: 'Stops at a changed server',
-		text: 'If a server’s identity is not the one you met before, the login is refused.'
-	},
-	{
-		icon: 'keyboard',
-		title: 'All from the keyboard',
-		text: 'Search, arrow keys and Enter. The search field is ready when the panel opens.'
-	},
-	{
-		icon: 'dock',
-		title: 'Top bar, Dock or both',
-		text: 'It lives in the top bar. Prefer a normal window? Choose the Dock, or both.'
-	},
-	{
-		icon: 'feather',
-		title: 'About 1 MB',
-		text: 'A native Swift app with no third-party libraries, no account and no tracking.'
+		title: 'Size',
+		lead: 'About 1 MB, in the top bar, the Dock or both.',
+		text: 'No account, no tracking, no third-party code.'
 	}
 ];
 

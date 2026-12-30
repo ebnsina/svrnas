@@ -1,41 +1,54 @@
 <script lang="ts">
 	import { site } from './content.ts';
-	import CopyButton from './ui/CopyButton.svelte';
+
+	let command: HTMLElement;
+	let label = $state('Copy');
+
+	async function copy() {
+		try {
+			await navigator.clipboard.writeText(site.install);
+			label = 'Copied';
+			setTimeout(() => (label = 'Copy'), 2000);
+		} catch (error) {
+			// Some browsers refuse; with the command selected, Command-C still works.
+			console.warn('Copying was refused', error);
+			getSelection()?.selectAllChildren(command);
+			label = 'Press ⌘C';
+		}
+	}
 </script>
 
 <div class="install">
 	<!-- Scrolls sideways on phones, so the keyboard has to reach it. -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<pre tabindex="0" role="region" aria-label="Install command"><code>{site.install}</code></pre>
-	<CopyButton text={site.install} label="Copy install command" variant="ghost" square />
+	<pre tabindex="0" role="region" aria-label="Install command"><code bind:this={command}>{site.install}</code></pre>
+	<button class="solid" onclick={copy}><span role="status">{label}</span></button>
 </div>
 
 <style>
 	.install {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		box-sizing: border-box;
+		gap: 0.75rem;
 		width: 100%;
-		max-width: 47rem;
-		padding: 0.375rem 0.375rem 0.375rem 1rem;
-		background: var(--kit-fill);
-		text-align: start;
+		max-width: 63rem;
+		padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+		border-radius: 999px;
+		background: #fff;
 	}
 
 	pre {
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		padding-block: 0.625rem;
 		overflow-x: auto;
-		font-family: var(--font-code);
-		font-size: 0.875rem;
-		line-height: 1.5;
+		font-size: 1rem;
+		line-height: 2.5;
 		scrollbar-width: none;
 	}
 
-	code {
-		font-size: inherit;
+	button {
+		flex: none;
+		min-width: 6.75rem;
 	}
 </style>

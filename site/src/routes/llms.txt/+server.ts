@@ -1,4 +1,4 @@
-import { features, questions, site, steps } from '#lib/content.ts';
+import { facts, questions, site } from '#lib/content.ts';
 
 export const prerender = true;
 
@@ -13,13 +13,9 @@ export const GET = () =>
 
 Install (macOS 14 or later, Xcode and Rex): \`${site.install}\`
 
-## How it works
+## What it does
 
-${list(steps)}
-
-## Features
-
-${list(features)}
+${list(facts.map(({ title, lead, text }) => ({ title, text: `${lead} ${text}` })))}
 
 ## Questions
 

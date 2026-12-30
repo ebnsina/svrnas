@@ -4,9 +4,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#1b1526" media="(prefers-color-scheme: dark)" />
 		<script>
-			// Runs before paint, so a saved theme never flashes. ThemeSwitch.svelte saves it.
+			// Runs before paint, so a saved theme never flashes. ThemeButton.svelte saves it.
 			const theme = localStorage.getItem('theme');
 			if (theme) document.documentElement.dataset.theme = theme;
 		</script>

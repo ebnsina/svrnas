@@ -26,7 +26,7 @@ To have Rex jump straight to a server's tab, turn on Remote Control in Rex under
 
 ## Usage
 
-Click the smiling server in the top bar. The settings menu (the gear) chooses where Svrnas lives: the top bar, the Dock, or both. **+** (or Command-N) adds a server, the pencil edits or deletes one, and the arrow keys and Enter connect.
+Click the little server in the top bar. The settings menu (the gear) chooses where Svrnas lives: the top bar, the Dock, or both. **+** (or Command-N) adds a server, the pencil edits or deletes one, and the arrow keys and Enter connect.
 
 A click goes to the first of these that fits:
 
@@ -50,7 +50,7 @@ scripts/icon/build.sh    # redraws AppIcon.icns after changing the mascot
 ```
 
 - `Sources/SvrnasCore`: servers, storage, the ssh command and Rex.
-- `site`: the website (SvelteKit and Sina UI). `pnpm dev`, `pnpm check` and `pnpm test` run it; pushing to `main` publishes it.
+- `site`: the website (SvelteKit). `pnpm dev`, `pnpm check` and `pnpm test` run it; pushing to `main` publishes it.
 - `Sources/Svrnas`: the top bar panel and the Dock window.
 
 Built by Ebn Sina.
