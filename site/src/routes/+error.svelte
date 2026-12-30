@@ -32,8 +32,8 @@
 		min-height: calc(100dvh - 10rem);
 		padding: 1.5rem;
 		text-align: center;
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	.face {

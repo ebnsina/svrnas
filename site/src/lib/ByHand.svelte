@@ -26,7 +26,7 @@
 		</p>
 		<p class="count"><b>{typed} characters,</b> if you remember them all.</p>
 		<p class={['click', { on: progress > 0.8 }]}>
-			<span class="friend"><Character /></span>
+			<span class="friend"><Character color="var(--forest)" /></span>
 			Or one click.
 		</p>
 	</div>
@@ -47,7 +47,7 @@
 
 	.command {
 		margin-block: clamp(1.5rem, 4vh, 2.5rem);
-		color: var(--yellow);
+		color: var(--mint);
 	}
 
 	code {
@@ -82,12 +82,14 @@
 		margin-top: clamp(1.5rem, 5vh, 3rem);
 		padding: 0.75rem 2rem 0.75rem 1rem;
 		border-radius: 999px;
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 		font: 400 clamp(1.75rem, 4.4vw, 4.25rem) / 1 var(--display);
 	}
 
+	/* White doesn't show on mint, so here it is dark. */
 	.friend {
+		--eye: var(--mint);
 		flex: none;
 		width: 1.35em;
 	}

@@ -54,7 +54,7 @@
 		left: 0.5rem;
 		z-index: 10;
 		padding: 0.5rem 1rem;
-		background: var(--plum);
+		background: var(--forest);
 		color: #fff;
 	}
 
@@ -74,8 +74,8 @@
 
 	header {
 		min-height: 4.5rem;
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	nav {
@@ -108,8 +108,8 @@
 	footer {
 		position: relative;
 		padding-block: 1.5rem;
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	footer p a {

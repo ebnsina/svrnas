@@ -9,11 +9,11 @@
 	--text: 'Archivo Variable', system-ui, sans-serif;
 	--code: 'Geist Mono Variable', ui-monospace, monospace;
 
-	/* Two colors: a yellow first screen and footer, and plum for everything between. */
-	--yellow: #ffd23f;
-	--plum: #241a35;
-	--ink: #fbf7ff;
-	--quiet: #b9aecb;
+	/* Two colors: a mint first screen and footer, and forest green for everything between. */
+	--mint: #a4f0c4;
+	--forest: #0f2b21;
+	--ink: #f6fdf9;
+	--quiet: #a3bfb3;
 
 	--side: clamp(1.25rem, 3.4vw, 4rem);
 	--ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -29,13 +29,13 @@
 
 html {
 	/* What shows when the page is pulled past its top. */
-	background: var(--yellow);
+	background: var(--mint);
 	scroll-behavior: smooth;
 }
 
 body {
 	margin: 0;
-	background: var(--plum);
+	background: var(--forest);
 	color: var(--ink);
 	font: 400 1.0625rem/1.55 var(--text);
 	-webkit-font-smoothing: antialiased;
@@ -89,7 +89,7 @@ button {
 	min-height: 3rem;
 	padding: 0 1.375rem;
 	border-radius: 999px;
-	background: var(--plum);
+	background: var(--forest);
 	color: #fff;
 	font: 600 1.0625rem/1 var(--text);
 	text-decoration: none;
@@ -107,7 +107,7 @@ button {
 
 ::selection {
 	background: #fff;
-	color: var(--plum);
+	color: var(--forest);
 }
 
 /* motion.ts marks what is still below the screen, then lets it in. `--turn` counts turns within a group. */

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 (Dec 30, 2026)
+
+- The icon is now on dark forest green, to match the website.
+
 ## 1.6.0 (Dec 30, 2026)
 
 - A new mascot: a little two-layer server with two eyes, in the top bar, the Dock and About.

@@ -127,8 +127,8 @@
 	}
 
 	.hero {
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 		display: flex;
 		flex-direction: column;
 		min-height: calc(100svh - 4.5rem);
@@ -265,7 +265,7 @@
 	}
 
 	.closing h2 {
-		color: var(--yellow);
+		color: var(--mint);
 		font-size: clamp(3.25rem, 9.6vw, 11rem);
 	}
 

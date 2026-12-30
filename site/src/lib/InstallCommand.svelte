@@ -35,7 +35,7 @@
 		padding: 0.5rem 0.5rem 0.5rem 1.5rem;
 		border-radius: 999px;
 		background: #fff;
-		color: var(--plum);
+		color: var(--forest);
 	}
 
 	pre {

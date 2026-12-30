@@ -28,7 +28,7 @@ struct Mascot: View {
 
   private func drawColor(_ context: inout GraphicsContext) {
     for unit in units { context.fill(unit, with: .color(.white)) }
-    for feature in features { context.fill(feature, with: .color(.mascotPlum)) }
+    for feature in features { context.fill(feature, with: .color(.mascotForest)) }
   }
 
   private func drawGlyph(_ context: inout GraphicsContext) {
@@ -39,7 +39,7 @@ struct Mascot: View {
 }
 
 extension Color {
-  fileprivate static let mascotPlum = Color(red: 0.141, green: 0.102, blue: 0.208)
+  fileprivate static let mascotForest = Color(red: 0.059, green: 0.169, blue: 0.129)
 }
 
 /// The mascot on its rounded background, with the margin macOS app icons have.
@@ -48,7 +48,7 @@ struct AppIconArt: View {
     GeometryReader { area in
       let side = area.size.width
       RoundedRectangle(cornerRadius: side * 0.182, style: .continuous)
-        .fill(Color.mascotPlum)
+        .fill(Color.mascotForest)
         .overlay(Mascot().padding(side * 0.11))
         .padding(side * 0.098)
     }

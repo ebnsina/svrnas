@@ -123,7 +123,7 @@
 		position: absolute;
 		inset: 0 0 auto;
 		height: calc(100% / var(--rows));
-		background: var(--plum);
+		background: var(--forest);
 		translate: 0 calc(100% * var(--row));
 		transition: translate 320ms var(--ease);
 	}
@@ -180,8 +180,8 @@
 			width: 7rem;
 			height: 3rem;
 			border-radius: 999px;
-			background: var(--yellow);
-			color: var(--plum);
+			background: var(--mint);
+			color: var(--forest);
 			font-weight: 600;
 			scale: 0;
 			transition: scale 200ms var(--ease);
@@ -222,7 +222,7 @@
 		gap: 2rem;
 		overflow: hidden;
 		padding: 2.25rem var(--side);
-		background: var(--plum);
+		background: var(--forest);
 		color: var(--ink);
 		clip-path: inset(
 			calc(100% * var(--row) / var(--rows)) 0 calc(100% * (var(--rows) - var(--row) - 1) / var(--rows))
@@ -241,7 +241,7 @@
 	}
 
 	.lines {
-		color: var(--yellow);
+		color: var(--mint);
 		font: 400 clamp(1rem, 1.9vw, 1.75rem) / 1.6 var(--code);
 		letter-spacing: -0.02em;
 	}
@@ -261,8 +261,8 @@
 	}
 
 	.end .solid {
-		background: var(--yellow);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	.end p {
