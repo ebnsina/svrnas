@@ -84,9 +84,9 @@
 			<p class="built">Build complete!</p>
 		</div>
 		<div class="pill"><code>git clone https://…</code><b>Copy</b></div>
-		<svg class="pointer" viewBox="0 0 24 24"><path d="M4 2 20 12l-7 1.5L9.5 20Z" fill="#fff" stroke="var(--plum)" stroke-width="1.8" stroke-linejoin="round" /></svg>
+		<svg class="pointer" viewBox="0 0 24 24"><path d="M4 2 20 12l-7 1.5L9.5 20Z" fill="#fff" stroke="var(--forest)" stroke-width="1.8" stroke-linejoin="round" /></svg>
 		<div class="hero"><Character color="currentColor" /></div>
-		<img src={asset('list-light.png')} alt="" width="692" height="664" loading="lazy" />
+		<img src={asset('list.png')} alt="" width="692" height="664" loading="lazy" />
 	</div>
 </div>
 
@@ -122,13 +122,17 @@
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: 50%;
-		background: var(--plum);
-		color: #fff;
+		background: #fff;
+		color: var(--forest);
 		font: 400 1.125rem/1 var(--display);
 	}
 
 	.now {
-		background: #fff;
+		background: rgb(255 255 255 / 0.1);
+	}
+
+	.now b {
+		background: var(--mint);
 	}
 
 	h3 {
@@ -156,8 +160,8 @@
 		aspect-ratio: 16 / 11;
 		overflow: hidden;
 		border-radius: clamp(1rem, 2vw, 2rem);
-		background: var(--coral);
-		color: var(--plum);
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	.bar {
@@ -181,7 +185,7 @@
 		inset: 38cqh 26cqw 0 5cqw;
 		padding: 3.4cqw;
 		border-radius: 2cqw 2cqw 0 0;
-		background: var(--plum);
+		background: var(--forest);
 		color: #fff;
 		font: 400 max(2.1cqw, 0.625rem) / 1.7 var(--code);
 		overflow-wrap: anywhere;
@@ -192,7 +196,7 @@
 		width: 0.6em;
 		height: 1.15em;
 		margin-inline-start: 0.2em;
-		background: var(--yellow);
+		background: var(--mint);
 		vertical-align: text-bottom;
 	}
 
@@ -208,12 +212,12 @@
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: var(--green);
+		background: var(--mint);
 		transform-origin: 0 0;
 	}
 
 	.built {
-		color: var(--green);
+		color: var(--mint);
 	}
 
 	.copy .building,
@@ -239,7 +243,7 @@
 	.pill b {
 		padding: 1cqw 2.6cqw;
 		border-radius: 10cqw;
-		background: var(--plum);
+		background: var(--forest);
 		color: #fff;
 	}
 
@@ -342,10 +346,11 @@
 		}
 	}
 
-	/* Out of the terminal, a squash before the jump, over the top, and into its place. */
+	/* Out of the terminal, a squash before the jump, over the top, and into its place.
+	   White on the terminal, dark once it is over the mint. */
 	@keyframes leap {
 		0% {
-			--eye: var(--plum);
+			--eye: var(--forest);
 			color: #fff;
 			translate: -42cqw 70cqh;
 			scale: 0;
@@ -353,18 +358,29 @@
 		}
 
 		30% {
+			--eye: var(--forest);
+			color: #fff;
 			translate: -42cqw 42cqh;
 			scale: 5;
 			animation-timing-function: ease-in-out;
 		}
 
 		42% {
+			--eye: var(--forest);
+			color: #fff;
 			translate: -42cqw 45cqh;
 			scale: 5.8 3.9;
 			animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
 		}
 
+		60% {
+			--eye: #fff;
+			color: var(--forest);
+		}
+
 		68% {
+			--eye: #fff;
+			color: var(--forest);
 			translate: -20cqw 14cqh;
 			rotate: 200deg;
 			scale: 4;
@@ -372,8 +388,6 @@
 		}
 
 		90% {
-			--eye: var(--plum);
-			color: #fff;
 			translate: 0 0;
 			rotate: 360deg;
 			scale: 1.5 0.8;

@@ -17,6 +17,17 @@ test('a click logs in, and logging out goes back to the list', async ({ page }) 
 	await expect(row).toBeFocused();
 });
 
+test('the mascot hops down the list once, and stops for a visitor', async ({ page }) => {
+	const chosen = page.locator('li button.selected');
+	await expect(chosen).toContainText('Media', { timeout: 5000 });
+	await expect(chosen).toContainText('Blog', { timeout: 5000 });
+	await page.reload();
+	await expect(chosen).toContainText('Database', { timeout: 5000 });
+	await page.getByRole('button', { name: 'Staging deploy' }).focus();
+	await page.waitForTimeout(1400); // Two hops' worth: it must not move on.
+	await expect(chosen).toContainText('Staging');
+});
+
 test('the list works from the keyboard', async ({ page }) => {
 	await page.getByRole('button', { name: 'Blog ubuntu' }).focus();
 	await page.keyboard.press('ArrowUp');
@@ -98,11 +109,18 @@ for (const width of [320, 390, 768]) {
 	});
 }
 
-test('the theme is remembered', async ({ page }) => {
-	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
-	await page.reload();
-	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-});
+for (const [width, height] of [
+	[1024, 768],
+	[1440, 900],
+	[2560, 1300]
+]) {
+	test(`the headline and the whole list fit the first screen: ${width}x${height}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width, height });
+		const last = (await page.getByRole('button', { name: 'Staging deploy' }).boundingBox())!;
+		expect(last.y + last.height).toBeLessThanOrEqual(height + 1);
+	});
+}
 
 test('every link on this site leads somewhere', async ({ page, request }) => {
 	const links = await page
@@ -124,13 +142,12 @@ test('a missing page is explained', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Click a server');
 });
 
-for (const colorScheme of ['light', 'dark'] as const)
-	for (const width of [390, 1440])
-		test(`accessible and never wider than the screen: ${colorScheme}, ${width}`, async ({ page }) => {
-			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-			await page.setViewportSize({ width, height: 900 });
-			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-			await page.getByRole('button', { name: 'Blog ubuntu' }).click();
-			expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-		});
+for (const width of [390, 1440])
+	test(`accessible and never wider than the screen: ${width}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.setViewportSize({ width, height: 900 });
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		await page.getByRole('button', { name: 'Blog ubuntu' }).click();
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+	});

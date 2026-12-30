@@ -205,6 +205,39 @@ private func filledForm(_ change: (inout ServerForm) -> Void = { _ in }) -> Serv
     #expect(panes.allSatisfy { $0.window == "w2" && $0.session == "s" })
   }
 
+  // "Permission denied" was all a refused login said, with no hint of where to fix the password.
+  @Test(arguments: [SSHCommand.promptScript, SSHCommand.script])
+  func aFailedLoginSaysWhereToFixIt(script: String) throws {
+    func run(_ ssh: [String]) throws -> (output: String, code: Int32) {
+      let process = Process()
+      let output = Pipe()
+      process.executableURL = URL(filePath: "/bin/sh")
+      process.arguments = ["-c", script, "ssh"] + ssh
+      process.standardInput = FileHandle.nullDevice
+      process.standardOutput = output
+      process.standardError = FileHandle.nullDevice
+      try process.run()
+      let data = output.fileHandleForReading.readDataToEndOfFile()
+      process.waitUntilExit()
+      return (String(decoding: data, as: UTF8.self), process.terminationStatus)
+    }
+    // Nothing listens on port 1, so ssh fails at once.
+    let failed = try run(["-F", "none", "-p", "1", "127.0.0.1"])
+    #expect(failed.output.contains(SSHCommand.help))
+    if script == SSHCommand.promptScript { #expect(failed.code == 255) }
+    let worked = try run(["-V"])
+    #expect(worked.output.isEmpty)
+    #expect(worked.code == 0)
+  }
+
+  @Test func aLoginTypedAtAPromptIsFoundUnderItsShell() throws {
+    let pane = try status(
+      #"{"child":{"pid":42,"argv0":"-zsh"},"foreground":{"pid":77,"argv0":"/bin/sh"}}"#)
+    #expect(pane.isConnected(to: server, processes: ps(78, 77, server)))
+    #expect(!pane.isConnected(to: server, processes: ps(78, 99, server)))
+    #expect(!pane.isAtPrompt)
+  }
+
   @Test func theTypedLineIsSafeForTheShell() {
     let line = SSHCommand.promptLine(for: server, app: "/It's here/Svrnas")
     #expect(line == "\u{15} '/It'\\''s here/Svrnas' connect \(server.id.uuidString)\r")

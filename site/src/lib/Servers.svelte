@@ -1,19 +1,37 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import Character from './Character.svelte';
+	import { still } from './motion.ts';
 
 	/** The demo: a list of servers the size of the screen. A click logs in to one, as the app does. */
 	const servers = [
-		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com', color: 'var(--yellow)' },
-		{ name: 'Database', user: 'admin', address: '10.0.0.12', color: 'var(--coral)' },
-		{ name: 'Media', user: 'ubuntu', address: 'media.example.com', color: 'var(--sky)' },
-		{ name: 'Staging', user: 'deploy', address: 'staging.example.com', color: 'var(--green)' }
+		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com' },
+		{ name: 'Database', user: 'admin', address: '10.0.0.12' },
+		{ name: 'Media', user: 'ubuntu', address: 'media.example.com' },
+		{ name: 'Staging', user: 'deploy', address: 'staging.example.com' }
 	];
 	let selected = $state(0);
 	let open = $state(false);
 	let list: HTMLElement;
 	let terminal: HTMLElement;
 	const server = $derived(servers[selected]);
+
+	// Once, after the opening, the mascot hops down the list and back, to show that the rows answer.
+	let tour: ReturnType<typeof setInterval> | undefined;
+
+	onMount(() => {
+		if (still()) return;
+		const start = setTimeout(() => {
+			tour = setInterval(() => {
+				selected = (selected + 1) % servers.length;
+				if (!selected) clearInterval(tour);
+			}, 620);
+		}, 1500);
+		const stop = () => (clearTimeout(start), clearInterval(tour));
+		// Anything the visitor does with the list ends it.
+		for (const event of ['pointerover', 'focusin']) list.addEventListener(event, stop);
+		return stop;
+	});
 
 	async function logIn(index: number) {
 		selected = index;
@@ -43,8 +61,8 @@
 <div class="stage" style:--row={selected} style:--rows={servers.length}>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<ul aria-label="Servers" inert={open} bind:this={list} {onkeydown}>
-		{#each servers as { name, user, address, color }, index (name)}
-			<li style:--band={color} style:--turn={index}>
+		{#each servers as { name, user, address }, index (name)}
+			<li style:--turn={index}>
 				<button
 					class={{ selected: index === selected }}
 					onpointerenter={() => (selected = index)}
@@ -54,6 +72,7 @@
 					<span class="name">{name}</span>
 					<span class="face"><Character /></span>
 					<span class="address">{user}@{address}</span>
+					<span class="login" aria-hidden="true">Log in</span>
 				</button>
 			</li>
 		{/each}
@@ -64,7 +83,6 @@
 		class={['terminal', { open }]}
 		role="group"
 		aria-label="Terminal"
-		style:--band={server.color}
 		inert={!open}
 		bind:this={terminal}
 		onkeydown={(event) => event.key === 'Escape' && logOut()}
@@ -89,7 +107,6 @@
 		display: grid;
 		/* Room for the logged-in screen when the window is short. */
 		min-height: 26rem;
-		color: var(--plum);
 	}
 
 	ul {
@@ -100,9 +117,19 @@
 		list-style: none;
 	}
 
+	/* The one dark band slides to the chosen row, and the mascot hops along. */
+	ul::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: calc(100% / var(--rows));
+		background: var(--forest);
+		translate: 0 calc(100% * var(--row));
+		transition: translate 320ms var(--ease);
+	}
+
 	li {
 		display: grid;
-		background: var(--band);
 	}
 
 	li button {
@@ -116,6 +143,10 @@
 		text-align: start;
 	}
 
+	.selected {
+		color: var(--ink);
+	}
+
 	li button:focus-visible {
 		outline-offset: -8px;
 	}
@@ -123,7 +154,7 @@
 	.name {
 		/* The letters sit low in their line and off its edge. */
 		translate: -0.04em -0.04em;
-		font: 400 clamp(3.5rem, min(9.4vw, 14svh), 11rem) / 1 var(--display);
+		font: 400 clamp(3.25rem, min(7.5vw, 11svh), 10rem) / 1 var(--display);
 	}
 
 	.address {
@@ -131,11 +162,46 @@
 		font-weight: 500;
 	}
 
+	/* The way in, on the chosen row only. The address moves over to let it in. */
+	.login {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
+		.address {
+			margin-inline-start: auto;
+			translate: 9rem 0;
+			transition: translate 260ms var(--ease);
+		}
+
+		.login {
+			display: grid;
+			place-items: center;
+			width: 7rem;
+			height: 3rem;
+			border-radius: 999px;
+			background: var(--mint);
+			color: var(--forest);
+			font-weight: 600;
+			scale: 0;
+			transition: scale 200ms var(--ease);
+		}
+
+		.selected .address {
+			translate: 0;
+		}
+
+		.selected .login {
+			scale: 1;
+			transition: scale 400ms var(--spring);
+		}
+	}
+
 	li .face {
 		position: absolute;
-		right: 34%;
+		right: 41%;
 		bottom: 0;
-		width: clamp(6.5rem, min(13vw, 19svh), 15rem);
+		width: clamp(6rem, min(11vw, 15.5svh), 14rem);
 		/* There is one mascot: it ducks out of a row and jumps up in the next. */
 		translate: 0 110%;
 		transition: translate 260ms var(--ease);
@@ -156,7 +222,8 @@
 		gap: 2rem;
 		overflow: hidden;
 		padding: 2.25rem var(--side);
-		background: var(--band);
+		background: var(--forest);
+		color: var(--ink);
 		clip-path: inset(
 			calc(100% * var(--row) / var(--rows)) 0 calc(100% * (var(--rows) - var(--row) - 1) / var(--rows))
 		);
@@ -174,6 +241,7 @@
 	}
 
 	.lines {
+		color: var(--mint);
 		font: 400 clamp(1rem, 1.9vw, 1.75rem) / 1.6 var(--code);
 		letter-spacing: -0.02em;
 	}
@@ -190,6 +258,11 @@
 		display: grid;
 		justify-items: start;
 		gap: 1.5rem;
+	}
+
+	.end .solid {
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	.end p {
@@ -220,16 +293,19 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		ul::before,
 		.terminal,
-		li .face {
+		li .face,
+		.address,
+		.login {
 			transition: none;
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* The opening: the bands sweep in one after another, bringing their names. */
-		li {
-			animation: sweep 900ms calc(250ms + var(--turn) * 110ms) var(--ease) both;
+		/* The opening: the band sweeps in, and the names come up one after another. */
+		ul::before {
+			animation: sweep 900ms 250ms var(--ease) both;
 		}
 
 		.name {
@@ -240,7 +316,7 @@
 			animation: rise 700ms calc(900ms + var(--turn) * 110ms) var(--spring) backwards;
 		}
 
-		/* Logging in: the color fills the screen, the lines print, the mascot jumps up. */
+		/* Logging in: the dark band fills the list, the lines print, the mascot jumps up. */
 		.lines p,
 		.end {
 			opacity: 0;

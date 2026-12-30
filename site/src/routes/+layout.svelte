@@ -4,7 +4,6 @@
 	import { asset, resolve } from '$app/paths';
 	import Logo from '#lib/Logo.svelte';
 	import { site } from '#lib/content.ts';
-	import ThemeButton from '#lib/ThemeButton.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -29,7 +28,6 @@
 	<nav aria-label="Main">
 		<a href={site.repository}>GitHub</a>
 		<a href="{home}#install">Install</a>
-		<ThemeButton />
 	</nav>
 </header>
 
@@ -56,7 +54,7 @@
 		left: 0.5rem;
 		z-index: 10;
 		padding: 0.5rem 1rem;
-		background: var(--plum);
+		background: var(--forest);
 		color: #fff;
 	}
 
@@ -76,6 +74,8 @@
 
 	header {
 		min-height: 4.5rem;
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	nav {
@@ -108,8 +108,8 @@
 	footer {
 		position: relative;
 		padding-block: 1.5rem;
-		background: var(--plum);
-		color: #fff;
+		background: var(--mint);
+		color: var(--forest);
 	}
 
 	footer p a {

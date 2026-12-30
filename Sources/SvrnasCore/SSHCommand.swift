@@ -3,11 +3,25 @@ import Foundation
 public enum SSHCommand {
   public static let serverIDVariable = "SVRNAS_SERVER_ID"
 
+  /// Shown when ssh itself fails, since its own message doesn't say where to fix it.
+  static let help = """
+    If it says Permission denied, the server refused the username, password or key saved in Svrnas. \
+    To enter it again, open Svrnas and click the pencil next to this server.
+    """
+
+  /// At a prompt: the login, then the help when ssh failed (255).
+  static let promptScript = """
+    /usr/bin/ssh "$@"
+    code=$?
+    [ $code -eq 255 ] && printf '\\n\(help)\\n'
+    exit $code
+    """
+
   // Closes the tab after a normal logout, but keeps it when ssh itself failed (255) so the reason stays readable.
   static let script = """
     /usr/bin/ssh "$@"
     [ $? -eq 255 ] || exit 0
-    printf '\\nThe connection ended or could not be made. Press Return to close this tab.'
+    printf '\\nThe connection ended or could not be made. \(help)\\n\\nPress Return to close this tab.'
     read -r _
     """
 
@@ -24,15 +38,16 @@ public enum SSHCommand {
     return "\u{15} \(quoted) connect \(server.id.uuidString)\r"
   }
 
-  /// Turns this process into the server's ssh login. Returns only by throwing.
+  /// Turns this process into a shell that runs the server's ssh login. Returns only by throwing.
   public static func become(_ server: Server, askpass: String) throws -> Never {
     for setting in environment(for: server, askpass: askpass) {
       let pair = setting.split(separator: "=", maxSplits: 1).map(String.init)
       setenv(pair[0], pair[1], 1)
     }
-    var arguments = ([program] + arguments(for: server)).map { strdup($0) }
+    let command = ["/bin/sh", "-c", promptScript, "ssh"] + arguments(for: server)
+    var arguments = command.map { strdup($0) }
     arguments.append(nil)
-    execv(program, arguments)
+    execv(command[0], arguments)
     throw UserError("ssh couldn't start: \(String(cString: strerror(errno)))")
   }
 

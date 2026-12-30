@@ -8,7 +8,7 @@
 <svg class="character" viewBox="0 0 100 100" aria-hidden="true" fill={color} {@attach follow}>
 	<rect x="8" y="8" width="84" height="54" rx="23" />
 	<rect x="8" y="66" width="84" height="28" rx="14" />
-	<g fill="var(--eye, var(--plum))">
+	<g fill="var(--eye, var(--forest))">
 		<circle cx="75" cy="80" r="5" />
 		<g class="look">
 			<g class="blink">
