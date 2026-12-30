@@ -1,28 +1,18 @@
 <script lang="ts">
-	import { FeatherIcon, KeyboardIcon, LaptopIcon } from '@hugeicons/core-free-icons';
-	import { HugeiconsIcon } from '@hugeicons/svelte';
-	import { features, keys, questions, safety, site, steps } from '#lib/content.ts';
+	import { asset } from '$app/paths';
+	import { facts, questions, site } from '#lib/content.ts';
+	import Face from '#lib/Face.svelte';
 	import InstallCommand from '#lib/InstallCommand.svelte';
-	import Mascot from '#lib/Mascot.svelte';
-	import Panel from '#lib/Panel.svelte';
-	import ServerRow from '#lib/ServerRow.svelte';
-	import { servers } from '#lib/session.svelte.ts';
-	import Terminal from '#lib/Terminal.svelte';
-	import Accordion from '#lib/ui/Accordion.svelte';
-	import Button from '#lib/ui/Button.svelte';
-	import Wallpaper from '#lib/Wallpaper.svelte';
+	import Servers from '#lib/Servers.svelte';
 
-	const icons: Record<string, typeof KeyboardIcon> = {
-		keyboard: KeyboardIcon,
-		dock: LaptopIcon,
-		feather: FeatherIcon
-	};
-	// What the terminal looks like after a click, for each of the three steps.
-	const pictures = [
-		{ tabs: ['Blog'], active: 0, lines: ['~ ❯', 'ubuntu@blog:~$'] },
-		{ tabs: ['zsh', 'Blog'], active: 1, lines: ['ubuntu@blog:~$'] },
-		{ tabs: ['Blog', 'Database', 'zsh'], active: 0, lines: ['ubuntu@blog:~$ uptime', 'up 41 days', 'ubuntu@blog:~$'] }
-	];
+	// In pieces, so a line never breaks inside one.
+	const command = ['ssh', '-i ~/.ssh/blog_ed25519', '-p 2222', 'ubuntu@blog.example.com'];
+	const tiles = ['yellow', 'coral', 'sky', 'green', 'pink'];
+	// Real screenshots of the app, with made-up servers.
+	const shots = [
+		{ light: 'list-light.png', dark: 'list-dark.png', alt: 'The Svrnas panel, listing four servers under a search field', height: 664 },
+		{ light: 'form-light.png', dark: 'form-dark.png', alt: 'The form for a new server: address, name, username, and a password or SSH key', height: 714 }
+	] as const;
 
 	const data = [
 		{
@@ -67,456 +57,254 @@
 </svelte:head>
 
 <section class="hero">
-	<Wallpaper />
-	<div class="pitch">
-		<h1>Log in to your servers <span>in one click</span></h1>
-		<p class="lede">
-			Svrnas is a tiny Mac app for the Rex terminal. Save an SSH server once, and it’s a click away
-			in your top bar. Go on, pick one.
-		</p>
-		<Button href="#install">Install Svrnas</Button>
-	</div>
-	<div class="hang"><Panel /></div>
-	<div class="screen"><Terminal /></div>
+	<h1>Click a server. <span>You’re logged in.</span></h1>
+	<p>
+		Svrnas is a tiny Mac app that keeps your SSH servers in the top bar and opens them in the Rex
+		terminal. This is how it feels.
+	</p>
+	<Servers />
 </section>
 
-<section class="versus" aria-labelledby="versus-title">
-	<h2 id="versus-title">You have better things <span>to remember</span></h2>
-	<div class="sides">
-		<div class="before">
-			<h3>Without Svrnas</h3>
-			<p class="command">
-				<code>ssh -i ~/.ssh/<mark>which_key_was_it</mark> -p <mark>22?</mark> <mark>ubuntu? root?</mark>@<mark>10.0.0.…</mark></code>
-			</p>
-		</div>
-		<div class="after">
-			<h3>With Svrnas</h3>
-			<div class="one"><ServerRow server={servers[0]} /></div>
-		</div>
-	</div>
+<section class="hand" aria-labelledby="hand-title">
+	<h2 id="hand-title">The same login, by hand</h2>
+	<p class="command"><code>{#each command as part (part)}<span>{part}</span>{' '}{/each}</code></p>
+	<p class="count">{command.join(' ').length} characters, <span>if you remember them all.</span></p>
 </section>
 
-<section id="how" class="tint" aria-labelledby="how-title">
-	<h2 id="how-title">Always in the right place, <span>never in your way</span></h2>
-	<p class="lede">Before it logs in, Svrnas looks at your terminal and picks where to go.</p>
-	<ol>
-		{#each steps as step, index (step.title)}
-			<li>
-				<div class="mini" aria-hidden="true">
-					<div class="mini-tabs">
-						{#each pictures[index].tabs as tab, at (tab)}<span class={{ on: at === pictures[index].active }}>{tab}</span>{/each}
-					</div>
-					{#each pictures[index].lines as line, at (at)}
-						<code>{line}{#if at === pictures[index].lines.length - 1}<i></i>{/if}</code>
-					{/each}
-				</div>
-				<h3>{step.title}</h3>
-				<p>{step.text}</p>
-			</li>
+<section class="app" aria-labelledby="app-title">
+	<div>
+		<h2 id="app-title">This is the whole app</h2>
+		<p>One list, and one form to add to it. Type a few letters, press Enter, and you’re in.</p>
+	</div>
+	{#each shots as { light, dark, alt, height } (alt)}
+		<img class="light" src={asset(light)} {alt} width="692" {height} loading="lazy" />
+		<img class="dark" src={asset(dark)} {alt} width="692" {height} loading="lazy" />
+	{/each}
+</section>
+
+<section id="facts" class="facts" aria-label="What it does">
+	{#each facts as { title, lead, text }, index (title)}
+		<div style:--tile="var(--{tiles[index]})">
+			<h2>{title}</h2>
+			<p><strong>{lead}</strong> {text}</p>
+		</div>
+	{/each}
+</section>
+
+<section id="questions" class="questions" aria-labelledby="questions-title">
+	<h2 id="questions-title">Questions</h2>
+	<dl>
+		{#each questions as { title, text } (title)}
+			<div>
+				<dt>{title}</dt>
+				<dd>{text}</dd>
+			</div>
 		{/each}
-	</ol>
+	</dl>
 </section>
 
-<section id="features" aria-label="Features">
-	<div class="feature">
-		<div>
-			<h2>{keys.title}</h2>
-			<p>{keys.text}</p>
-		</div>
-		<div class="form" aria-hidden="true">
-			<span>Private key</span>
-			<div class="field key"><code>-----BEGIN OPENSSH PRIVATE KEY-----</code>{#each [92, 97, 88, 95, 41] as width (width)}<i style:width="{width}%"></i>{/each}<code>-----END OPENSSH PRIVATE KEY-----</code></div>
-			<span>Save as, in your .ssh folder</span>
-			<div class="field">svrnas_blog</div>
-			<b>Save</b>
-		</div>
-	</div>
-	<div class="feature flip">
-		<div>
-			<h2>{safety.title}</h2>
-			<p>{safety.text}</p>
-		</div>
-		<div class="refused" aria-hidden="true">
-			<Mascot body="#ffb4bd" size={132} worried />
-			<code><b>REMOTE HOST IDENTIFICATION HAS CHANGED!</b>
-Host key verification failed.</code>
-		</div>
-	</div>
-	<ul>
-		{#each features as feature (feature.title)}
-			<li>
-				<HugeiconsIcon icon={icons[feature.icon]} size={26} />
-				<h3>{feature.title}</h3>
-				<p>{feature.text}</p>
-			</li>
-		{/each}
-	</ul>
-</section>
-
-<section id="questions" class="tint" aria-labelledby="questions-title">
-	<h2 id="questions-title">Questions <span>people ask</span></h2>
-	<Accordion items={questions}>
-		{#snippet panel(item)}{item.text}{/snippet}
-	</Accordion>
-</section>
-
-<section id="install" class="closing" aria-labelledby="install-title">
-	<Wallpaper />
-	<h2 id="install-title">Give your servers <span>a home in the top bar</span></h2>
-	<p class="lede">
-		Free, with its code on GitHub. You need macOS 14 or later, Xcode and <a href={site.rex}>Rex</a>. Paste
-		this into your terminal and it builds, installs and opens the app.
+<section id="install" class="install" aria-labelledby="install-title">
+	<h2 id="install-title">Put it in your top bar</h2>
+	<p>
+		Free. You need macOS 14 or later, Xcode and <a href={site.rex}>Rex</a>. Paste this into your
+		terminal, and it builds, installs and opens the app.
 	</p>
 	<InstallCommand />
-	<div class="family" aria-hidden="true">
-		{#each [96, 132, 176, 120, 88] as size, index (index)}
-			<Mascot {size} body={['#a9d8ff', '#d3bcff', '#ccd9f7', '#ffc3da', '#ffd2a8'][index]} />
-		{/each}
-	</div>
+	<div class="face"><Face /></div>
 </section>
 
 <style>
 	section {
-		position: relative;
-		padding: clamp(4.5rem, 9vw, 8rem) max(1.5rem, (100% - 72rem) / 2);
-	}
-
-	.tint {
-		background: var(--tint);
-	}
-
-	.lede {
-		max-width: 46ch;
-		font-size: 1.125rem;
-	}
-
-	/* The hero sits under the header, so the wallpaper reaches the top of the page. */
-	.hero,
-	.closing {
-		isolation: isolate;
-		overflow: hidden;
-		background: linear-gradient(
-			light-dark(#cfe0ff, #0b0e2a),
-			light-dark(#f3f0ff, #1b1f52) 75%
-		);
-		color: light-dark(#16182b, #f4f4ff);
+		padding: clamp(4.5rem, 9vw, 9rem) var(--side);
 	}
 
 	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 22rem;
-		column-gap: 4rem;
-		margin-top: -3rem;
-		padding-block: 3.625rem 0;
+		display: flex;
+		flex-direction: column;
+		min-height: calc(100svh - 4.5rem);
+		padding: 0;
 	}
 
-	.pitch {
-		display: grid;
-		align-content: center;
-		justify-items: start;
-		gap: 1.5rem;
-		padding-block: 3rem;
-	}
-
-	h1 {
-		max-width: 11ch;
+	.hero h1,
+	.hero > p {
+		margin-inline: var(--side);
 	}
 
 	.hero h1 {
-		font-size: clamp(38px, 5.4vw, 72px);
+		margin-top: 1rem;
+		font-size: clamp(2.5rem, 5vw, 4.75rem);
 	}
 
-	.screen {
-		grid-column: 1 / -1;
-		margin-top: 2.5rem;
+	h1 span {
+		font-weight: 400;
 	}
 
-	.versus {
-		display: grid;
-		gap: 3.5rem;
+	.hero > p {
+		max-width: 56ch;
+		margin-block: 0.875rem 2rem;
+		font-size: 1.125rem;
 	}
 
-	.versus h2,
-	#how h2,
-	.closing h2 {
-		font-size: clamp(28px, 3.6vw, 44px);
-		letter-spacing: -0.034em;
+	.hand {
+		background: light-dark(var(--plum), #2b2140);
+		color: #fff;
 	}
 
-	.sides {
-		display: grid;
-		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-		gap: 4rem;
-	}
-
-	.before h3,
-	.after h3 {
-		color: var(--kit-ink-muted);
-		font-size: 0.9375rem;
-		font-weight: 500;
-		letter-spacing: 0;
+	.hand h2,
+	.app h2,
+	.questions h2 {
+		font-size: clamp(2rem, 3.6vw, 3.5rem);
 	}
 
 	.command {
-		margin-top: 1rem;
+		margin-block: 2.5rem;
+		color: var(--yellow);
 	}
 
 	.command code {
-		font-size: clamp(1.125rem, 2.1vw, 1.625rem);
-		line-height: 1.7;
-		overflow-wrap: anywhere;
+		font-size: clamp(1.625rem, 5.6vw, 6rem);
+		letter-spacing: -0.06em;
+		line-height: 1.12;
 	}
 
-	mark {
-		background: none;
-		color: var(--kit-danger);
-		text-decoration: underline wavy 1.5px;
-		text-underline-offset: 0.3em;
-	}
-
-	.one {
-		margin-top: 1rem;
-		padding: 0.75rem;
-		border-radius: 14px;
-		background: var(--kit-surface);
-		box-shadow: var(--kit-shadow);
-	}
-
-	#how .lede {
-		max-width: 62ch;
-		margin-top: 1rem;
-		color: var(--kit-ink-muted);
-	}
-
-	ol,
-	ul {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 2.5rem;
-		margin: 3.5rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	li h3 {
-		margin-top: 1.25rem;
-	}
-
-	li p {
-		margin-top: 0.375rem;
-		color: var(--kit-ink-muted);
-	}
-
-	.mini,
-	.refused {
-		background: #131417;
-		box-shadow: 0 0 0 1px light-dark(transparent, #34343a);
-		color: #e9eaee;
-	}
-
-	.mini {
-		display: grid;
-		align-content: start;
-		height: 11rem;
-		border-radius: 12px;
-		overflow: hidden;
-	}
-
-	.mini-tabs {
-		display: flex;
-		gap: 0.25rem;
-		margin-bottom: 0.625rem;
-		padding: 0.5rem;
-		background: #1c1d22;
-		font-size: 0.8125rem;
-	}
-
-	.mini-tabs span {
-		padding: 0.25rem 0.75rem;
-		border-radius: 6px;
-		color: #a9acb8;
-	}
-
-	.mini-tabs .on {
-		background: #33353e;
-		color: #fff;
-	}
-
-	.mini code {
-		padding-inline: 1.125rem;
-		font-size: 0.8125rem;
-		line-height: 1.8;
-	}
-
-	.mini i {
+	.command span {
 		display: inline-block;
-		width: 0.45rem;
-		height: 0.95rem;
-		margin-inline-start: 0.5rem;
-		background: #8fd6a4;
-		vertical-align: text-bottom;
 	}
 
-	#features {
+	.count {
+		font: 700 clamp(1.5rem, 2.8vw, 2.75rem) / 1.15 var(--display);
+		letter-spacing: -0.02em;
+	}
+
+	.count span {
+		font-weight: 400;
+	}
+
+	.app {
 		display: grid;
-		gap: clamp(4.5rem, 9vw, 7.5rem);
-	}
-
-	#features ul {
-		margin: 0;
-	}
-
-	.feature {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr) auto auto;
 		align-items: center;
-		gap: 5rem;
+		gap: 2.5rem;
+		background: var(--pink);
+		color: var(--plum);
 	}
 
-	.feature h2 {
-		font-size: clamp(26px, 3vw, 36px);
-	}
-
-	.feature p {
-		max-width: 46ch;
+	.app p {
+		max-width: 30ch;
 		margin-top: 1rem;
-		color: var(--kit-ink-muted);
-		font-size: 1.0625rem;
+		font-size: 1.1875rem;
 	}
 
-	.flip > :first-child {
-		order: 1;
-	}
-
-	.form {
-		display: grid;
-		gap: 0.375rem;
-		padding: 1.5rem;
-		border-radius: 18px;
-		background: var(--tint);
-		color: var(--kit-ink-muted);
-		font-size: 0.875rem;
-	}
-
-	.field {
-		margin-bottom: 0.625rem;
-		padding: 0.625rem 0.75rem;
-		border-radius: 8px;
-		background: light-dark(#fff, #303035);
-		color: var(--kit-ink);
-	}
-
-	.key {
-		display: grid;
-		gap: 0.5rem;
-		overflow: hidden;
-		white-space: nowrap;
-	}
-
-	.key i {
-		height: 0.5rem;
-		border-radius: 4px;
-		background: light-dark(#f0f0f0, #4a4a51);
-	}
-
-	.form b {
-		justify-self: end;
-		padding: 0.375rem 1.125rem;
-		border-radius: 8px;
-		background: #5d58e6;
-		color: #fff;
-		font-weight: 600;
-	}
-
-	.refused {
-		display: grid;
-		justify-items: center;
-		gap: 1.75rem;
-		padding: 2.5rem 1.5rem;
-		border-radius: 18px;
-	}
-
-	.refused code {
-		font-size: 0.8125rem;
-		line-height: 1.8;
-		text-align: center;
-		white-space: pre-line;
-	}
-
-	.refused b {
-		display: block;
-		color: #ff9ead;
-		font-weight: 500;
-	}
-
-	#questions {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-		gap: 2.5rem 4rem;
-		align-items: start;
-	}
-
-	#questions h2 {
-		font-size: clamp(26px, 3vw, 36px);
-	}
-
-	.closing {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: center;
-		gap: 1.5rem;
-		padding-bottom: 0;
-		text-align: center;
-	}
-
-	.closing .lede {
-		max-width: 56ch;
-	}
-
-	.closing a {
-		color: inherit;
-		text-underline-offset: 0.2em;
-	}
-
-	.family {
-		display: flex;
-		align-items: end;
-		justify-content: center;
-		gap: clamp(0.75rem, 3vw, 2.5rem);
-		width: 100%;
-		margin-top: 3.5rem;
-		padding-bottom: 2.5rem;
-	}
-
-	.family :global(svg) {
-		min-width: 0;
+	img {
+		width: clamp(17rem, 27vw, 26rem);
 		height: auto;
 	}
 
-	@media (max-width: 56rem) {
-		.hero {
+	.facts {
+		display: grid;
+		gap: clamp(3rem, 5vw, 5rem);
+	}
+
+	.facts > div,
+	.questions {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+		align-items: start;
+		gap: 1rem 3rem;
+	}
+
+	/* Each label is a server's tile, in the colors of the list. */
+	.facts h2 {
+		justify-self: start;
+		margin-top: 0.375rem;
+		padding: 0.5rem 1rem 0.5625rem;
+		border-radius: 999px;
+		background: var(--tile);
+		color: var(--plum);
+		font-size: 1.125rem;
+		letter-spacing: -0.01em;
+	}
+
+	.facts p {
+		max-width: 28em;
+		font: 400 clamp(1.625rem, 3vw, 3.25rem) / 1.14 var(--display);
+		letter-spacing: -0.025em;
+	}
+
+	.facts strong {
+		font-weight: 700;
+	}
+
+	.questions {
+		padding-top: 0;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.5rem 3rem;
+		margin: 0;
+	}
+
+	dt {
+		font: 700 1.3125rem/1.25 var(--display);
+		letter-spacing: -0.01em;
+	}
+
+	dd {
+		max-width: 52ch;
+		margin: 0.5rem 0 0;
+		color: var(--quiet);
+	}
+
+	.install {
+		--eyes: var(--yellow);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		gap: 1.5rem;
+		padding-bottom: 0;
+		background: var(--yellow);
+		color: var(--plum);
+	}
+
+	.install h2 {
+		font-size: clamp(3.25rem, 9.8vw, 11rem);
+		font-weight: 800;
+		letter-spacing: -0.045em;
+	}
+
+	.install p {
+		max-width: 54ch;
+		font-size: 1.125rem;
+	}
+
+	.face {
+		justify-self: end;
+		width: clamp(13rem, 34vw, 36rem);
+		margin-top: 1.5rem;
+	}
+
+	@media (max-width: 64rem) {
+		.app {
 			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
 		}
 
-		.pitch {
-			padding-block: 2.5rem 2rem;
+		.app div {
+			justify-self: start;
 		}
 
-		.screen {
-			margin-top: 1.25rem;
+		img {
+			width: min(100%, 22rem);
 		}
+	}
 
-		.sides,
-		.feature,
-		#questions,
-		ol,
-		ul {
+	@media (max-width: 48rem) {
+		.facts > div,
+		.questions,
+		dl {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 2.5rem;
-		}
-
-		.flip > :first-child {
-			order: 0;
 		}
 	}
 </style>

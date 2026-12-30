@@ -18,7 +18,7 @@ Mac top bar app (Swift, SwiftUI in an NSPopover): click a saved server, get logg
 - Only a pane whose foreground program is a login shell (`-zsh`) is typed into. Keep that strict: typing into anything else sends text to a running program.
 - `Mascot.swift` draws every icon. After changing it, run `scripts/icon/build.sh` and commit `AppIcon.icns`.
 - The top bar panel and the Dock window share one `PanelModel`.
-- `site/` is the landing page, published to GitHub Pages from `main` by `.github/workflows/site.yml`. Its words are in `site/src/lib/content.ts` (also the source of `llms.txt`); update them with every user-facing change. `Mascot.svelte` copies the shapes in `Mascot.swift`.
+- `site/` is the landing page, published to GitHub Pages from `main` by `.github/workflows/site.yml`. Its words are in `site/src/lib/content.ts` (also the source of `llms.txt`); update them with every user-facing change. `Face.svelte` follows the shapes in `Mascot.swift`. It has its own look, not Sina UI (the user’s choice): flat poster colors, Gabarito, Instrument Sans and DM Mono, and no gradients, shadows or cards. `static/{list,form}-{light,dark}.png` are real screenshots of the app with made-up servers; retake them when the panel changes.
 - The repo is public: no real server names, addresses or customer names in tests, docs or sample data.
 - `PastedKey` never replaces a file in `~/.ssh`, and deleting a server leaves its key file, since other tools may use it.
 - Never use `Binding($optional)` for a view that closes by setting that optional to nil: SwiftUI reads it once more and the app crashes. See `PanelView.binding(to:)`.

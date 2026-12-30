@@ -13,46 +13,31 @@ export const site = {
 	install: 'git clone https://github.com/ebnsina/svrnas && svrnas/scripts/build.sh --install'
 };
 
-export const steps = [
+export const facts = [
 	{
-		title: 'Your prompt is free',
-		text: 'It logs in right there. Log out and your own prompt is back.'
+		title: 'Where it opens',
+		lead: 'If your prompt is free, it logs in right there.',
+		text: 'If it’s busy, you get a new tab. If you’re already logged in, you’re taken back to that tab.'
 	},
 	{
-		title: 'Your prompt is busy',
-		text: 'It opens a new tab, so nothing you’re running is touched.'
+		title: 'Passwords',
+		lead: 'They stay in your Mac’s Keychain.',
+		text: 'Never in a file, a command or your shell’s history.'
 	},
 	{
-		title: 'You’re already logged in',
-		text: 'It takes you back to that tab instead of opening another.'
-	}
-];
-
-export const keys = {
-	title: 'Paste a key, forget the file',
-	text: 'Paste a private key and Svrnas checks it, then saves it in your .ssh folder where only you can read it. Already have a key file, or just a password? Those work too.'
-};
-
-export const safety = {
-	title: 'It stops when something’s off',
-	text: 'If a server isn’t the one you met before, the login is refused and your password is never sent. Passwords live in the macOS Keychain, never in a file, a command or your shell’s history.'
-};
-
-export const features = [
-	{
-		icon: 'keyboard',
-		title: 'All from the keyboard',
-		text: 'Type a few letters, press Enter. The search field is ready when the panel opens.'
+		title: 'Keys',
+		lead: 'Paste one, and it’s saved as a file only you can read.',
+		text: 'Or choose a key file you already have.'
 	},
 	{
-		icon: 'dock',
-		title: 'Top bar, Dock or both',
-		text: 'It lives in the top bar. Prefer a normal window? Choose the Dock, or both.'
+		title: 'Strangers',
+		lead: 'If a server isn’t the one you met before, the login is refused.',
+		text: 'Your password is never sent.'
 	},
 	{
-		icon: 'feather',
-		title: 'About 1 MB',
-		text: 'A native Swift app with no third-party libraries, no account and no tracking.'
+		title: 'Size',
+		lead: 'About 1 MB, in the top bar, the Dock or both.',
+		text: 'No account, no tracking, no third-party code.'
 	}
 ];
 

@@ -7,29 +7,19 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@ui-sdk/core':
-        specifier: 0.1.0-beta.26
-        version: 0.1.0-beta.26
-      '@ui-sdk/svelte':
-        specifier: 0.1.0-beta.26
-        version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.63.0)
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.1)
-      '@fontsource-variable/figtree':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource-variable/geist-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@hugeicons/core-free-icons':
-        specifier: ^4.5.1
-        version: 4.5.2
-      '@hugeicons/svelte':
-        specifier: ^1.1.6
-        version: 1.1.6(svelte@5.63.0)
+      '@fontsource-variable/gabarito':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/instrument-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/dm-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -66,19 +56,14 @@ packages:
     peerDependencies:
       playwright-core: '>= 1.0.0'
 
-  '@fontsource-variable/figtree@5.3.1':
-    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+  '@fontsource-variable/gabarito@6.0.0':
+    resolution: {integrity: sha512-IN/BAAkPkBMyVUvlE+abc/rVHFctQQgOViJtjvDubX369nPmrybDFkXvW9r64W+aVgm+E8Xwr6l3HLo9U6+auA==}
 
-  '@fontsource-variable/geist-mono@5.3.1':
-    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
+  '@fontsource-variable/instrument-sans@6.0.0':
+    resolution: {integrity: sha512-UJWJYFz3JCywONO20dGkJZKIUUgQqQ0RmjMrI57pbz+YbujPUWU1bwyvLo+/mNy/e0Hi6H7qJwVdtkD0zrQn2A==}
 
-  '@hugeicons/core-free-icons@4.5.2':
-    resolution: {integrity: sha512-0c7HkO43UsyVca3NNXELOdH0NA0RMe8Wflvp/RZYImwXOHbtk3+CQK0jkOAsjnicxI91fzaYDf1I7CxJxrKfLg==}
-
-  '@hugeicons/svelte@1.1.6':
-    resolution: {integrity: sha512-SQ7fS+0Ty5ifR9uNdfxaNkRcy2wVBcNPR896OXAf2leiWp9QQuSi6gyVbwC2EvrjWL2TZ1T4ojXAjOUmNNqOpQ==}
-    peerDependencies:
-      svelte: ^5.0.0
+  '@fontsource/dm-mono@6.0.0':
+    resolution: {integrity: sha512-knmW0cowFabJA93RJrzMz5rxobl29d4GfeU96w6DgW8zLBSgFMhj+qe/+BXs7lhRq2GrVwQXBwp7LncI6LGOkg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -256,15 +241,6 @@ packages:
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
-
-  '@ui-sdk/core@0.1.0-beta.26':
-    resolution: {integrity: sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==}
-
-  '@ui-sdk/svelte@0.1.0-beta.26':
-    resolution: {integrity: sha512-a216c1X1iTCNA6OM+AZVXrlhFBUTsJ8yqxzN4YfnWYABPhBMcbuJ5JS0bIBjcKvJOD4/wUV114lUD+U3K0mc2A==}
-    peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.26
-      svelte: '>=5.33'
 
   acorn@8.19.2:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
@@ -564,15 +540,11 @@ snapshots:
       axe-core: 4.14.1
       playwright-core: 1.66.1
 
-  '@fontsource-variable/figtree@5.3.1': {}
+  '@fontsource-variable/gabarito@6.0.0': {}
 
-  '@fontsource-variable/geist-mono@5.3.1': {}
+  '@fontsource-variable/instrument-sans@6.0.0': {}
 
-  '@hugeicons/core-free-icons@4.5.2': {}
-
-  '@hugeicons/svelte@1.1.6(svelte@5.63.0)':
-    dependencies:
-      svelte: 5.63.0
+  '@fontsource/dm-mono@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -694,13 +666,6 @@ snapshots:
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
-
-  '@ui-sdk/core@0.1.0-beta.26': {}
-
-  '@ui-sdk/svelte@0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.63.0)':
-    dependencies:
-      '@ui-sdk/core': 0.1.0-beta.26
-      svelte: 5.63.0
 
   acorn@8.19.2: {}
 

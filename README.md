@@ -50,7 +50,7 @@ scripts/icon/build.sh    # redraws AppIcon.icns after changing the mascot
 ```
 
 - `Sources/SvrnasCore`: servers, storage, the ssh command and Rex.
-- `site`: the website (SvelteKit and Sina UI). `pnpm dev`, `pnpm check` and `pnpm test` run it; pushing to `main` publishes it.
+- `site`: the website (SvelteKit). `pnpm dev`, `pnpm check` and `pnpm test` run it; pushing to `main` publishes it.
 - `Sources/Svrnas`: the top bar panel and the Dock window.
 
 Built by Ebn Sina.

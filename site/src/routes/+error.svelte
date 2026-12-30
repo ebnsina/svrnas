@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Mascot from '#lib/Mascot.svelte';
-	import Button from '#lib/ui/Button.svelte';
+	import Face from '#lib/Face.svelte';
 
 	const missing = $derived(page.status === 404);
 	const title = $derived(missing ? 'This page doesn’t exist' : 'Something went wrong');
@@ -14,14 +13,14 @@
 </svelte:head>
 
 <div>
-	<Mascot size={72} />
+	<span class="face"><Face /></span>
 	<h1>{title}</h1>
 	<p>
 		{missing
 			? 'The link may be old, or the address may have a typo.'
 			: 'This page didn’t load. Try again in a moment.'}
 	</p>
-	<Button href={resolve('/')}>Go to the home page</Button>
+	<a class="solid" href={resolve('/')}>Go to the home page</a>
 </div>
 
 <style>
@@ -35,7 +34,12 @@
 		text-align: center;
 	}
 
+	.face {
+		--eyes: var(--page);
+		width: 7rem;
+	}
+
 	p {
-		color: var(--kit-ink-muted);
+		color: var(--quiet);
 	}
 </style>
