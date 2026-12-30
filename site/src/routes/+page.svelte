@@ -186,7 +186,7 @@
 		gap: 2.5rem;
 		/* The screenshots tilt past the edge as they swing in. */
 		overflow-x: clip;
-		background: var(--pink);
+		background: var(--yellow);
 		color: var(--plum);
 	}
 
@@ -236,8 +236,8 @@
 	.how {
 		display: grid;
 		gap: 2.5rem;
-		background: var(--sky);
-		color: var(--plum);
+		background: var(--night);
+		color: #fff;
 	}
 
 	dl {

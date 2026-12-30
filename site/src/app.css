@@ -9,15 +9,12 @@
 	--text: 'Archivo Variable', system-ui, sans-serif;
 	--code: 'Geist Mono Variable', ui-monospace, monospace;
 
-	/* Flat poster colors. Plum reads on every one of them, so it is the ink in both themes. */
+	/* One color, yellow, on white or plum. The ink on yellow is plum in both themes. */
 	--plum: #241a35;
 	--yellow: #ffd23f;
-	--coral: #ff8a6b;
-	--sky: #8fcbff;
-	--green: #6fdc9e;
-	--pink: #ffc4dd;
 
 	--page: light-dark(#fff, #1b1526);
+	--night: light-dark(#241a35, #2b2140);
 	--ink: light-dark(#241a35, #fbf7ff);
 	--quiet: light-dark(#625973, #b9aecb);
 

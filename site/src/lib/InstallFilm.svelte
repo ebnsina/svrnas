@@ -122,13 +122,17 @@
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: 50%;
-		background: var(--plum);
-		color: #fff;
+		background: #fff;
+		color: var(--plum);
 		font: 400 1.125rem/1 var(--display);
 	}
 
 	.now {
-		background: #fff;
+		background: rgb(255 255 255 / 0.1);
+	}
+
+	.now b {
+		background: var(--yellow);
 	}
 
 	h3 {
@@ -156,7 +160,7 @@
 		aspect-ratio: 16 / 11;
 		overflow: hidden;
 		border-radius: clamp(1rem, 2vw, 2rem);
-		background: var(--coral);
+		background: var(--yellow);
 		color: var(--plum);
 	}
 
@@ -208,12 +212,12 @@
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: var(--green);
+		background: var(--yellow);
 		transform-origin: 0 0;
 	}
 
 	.built {
-		color: var(--green);
+		color: var(--yellow);
 	}
 
 	.copy .building,

@@ -5,10 +5,10 @@
 
 	/** The demo: a list of servers the size of the screen. A click logs in to one, as the app does. */
 	const servers = [
-		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com', color: 'var(--yellow)' },
-		{ name: 'Database', user: 'admin', address: '10.0.0.12', color: 'var(--coral)' },
-		{ name: 'Media', user: 'ubuntu', address: 'media.example.com', color: 'var(--sky)' },
-		{ name: 'Staging', user: 'deploy', address: 'staging.example.com', color: 'var(--green)' }
+		{ name: 'Blog', user: 'ubuntu', address: 'blog.example.com' },
+		{ name: 'Database', user: 'admin', address: '10.0.0.12' },
+		{ name: 'Media', user: 'ubuntu', address: 'media.example.com' },
+		{ name: 'Staging', user: 'deploy', address: 'staging.example.com' }
 	];
 	let selected = $state(0);
 	let open = $state(false);
@@ -61,8 +61,8 @@
 <div class="stage" style:--row={selected} style:--rows={servers.length}>
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<ul aria-label="Servers" inert={open} bind:this={list} {onkeydown}>
-		{#each servers as { name, user, address, color }, index (name)}
-			<li style:--band={color} style:--turn={index}>
+		{#each servers as { name, user, address }, index (name)}
+			<li style:--turn={index}>
 				<button
 					class={{ selected: index === selected }}
 					onpointerenter={() => (selected = index)}
@@ -83,7 +83,6 @@
 		class={['terminal', { open }]}
 		role="group"
 		aria-label="Terminal"
-		style:--band={server.color}
 		inert={!open}
 		bind:this={terminal}
 		onkeydown={(event) => event.key === 'Escape' && logOut()}
@@ -108,7 +107,6 @@
 		display: grid;
 		/* Room for the logged-in screen when the window is short. */
 		min-height: 26rem;
-		color: var(--plum);
 	}
 
 	ul {
@@ -119,9 +117,19 @@
 		list-style: none;
 	}
 
+	/* The one yellow band slides to the chosen row, and the mascot hops along. */
+	ul::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: calc(100% / var(--rows));
+		background: var(--yellow);
+		translate: 0 calc(100% * var(--row));
+		transition: translate 320ms var(--ease);
+	}
+
 	li {
 		display: grid;
-		background: var(--band);
 	}
 
 	li button {
@@ -133,6 +141,10 @@
 		overflow: hidden;
 		padding: 0.5rem var(--side);
 		text-align: start;
+	}
+
+	.selected {
+		color: var(--plum);
 	}
 
 	li button:focus-visible {
@@ -210,7 +222,8 @@
 		gap: 2rem;
 		overflow: hidden;
 		padding: 2.25rem var(--side);
-		background: var(--band);
+		background: var(--yellow);
+		color: var(--plum);
 		clip-path: inset(
 			calc(100% * var(--row) / var(--rows)) 0 calc(100% * (var(--rows) - var(--row) - 1) / var(--rows))
 		);
@@ -274,6 +287,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		ul::before,
 		.terminal,
 		li .face,
 		.address,
@@ -283,9 +297,9 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		/* The opening: the bands sweep in one after another, bringing their names. */
-		li {
-			animation: sweep 900ms calc(250ms + var(--turn) * 110ms) var(--ease) both;
+		/* The opening: the band sweeps in, and the names come up one after another. */
+		ul::before {
+			animation: sweep 900ms 250ms var(--ease) both;
 		}
 
 		.name {
@@ -296,7 +310,7 @@
 			animation: rise 700ms calc(900ms + var(--turn) * 110ms) var(--spring) backwards;
 		}
 
-		/* Logging in: the color fills the screen, the lines print, the mascot jumps up. */
+		/* Logging in: the yellow fills the screen, the lines print, the mascot jumps up. */
 		.lines p,
 		.end {
 			opacity: 0;

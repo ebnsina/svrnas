@@ -34,7 +34,7 @@
 
 <style>
 	section {
-		background: light-dark(var(--plum), #2b2140);
+		background: var(--night);
 		color: #fff;
 	}
 
