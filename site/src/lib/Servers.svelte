@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import Character from './Character.svelte';
+	import { still } from './motion.ts';
 
 	/** The demo: a list of servers the size of the screen. A click logs in to one, as the app does. */
 	const servers = [
@@ -14,6 +15,23 @@
 	let list: HTMLElement;
 	let terminal: HTMLElement;
 	const server = $derived(servers[selected]);
+
+	// Once, after the opening, the mascot hops down the list and back, to show that the rows answer.
+	let tour: ReturnType<typeof setInterval> | undefined;
+
+	onMount(() => {
+		if (still()) return;
+		const start = setTimeout(() => {
+			tour = setInterval(() => {
+				selected = (selected + 1) % servers.length;
+				if (!selected) clearInterval(tour);
+			}, 620);
+		}, 1500);
+		const stop = () => (clearTimeout(start), clearInterval(tour));
+		// Anything the visitor does with the list ends it.
+		for (const event of ['pointerover', 'focusin']) list.addEventListener(event, stop);
+		return stop;
+	});
 
 	async function logIn(index: number) {
 		selected = index;
@@ -54,6 +72,7 @@
 					<span class="name">{name}</span>
 					<span class="face"><Character /></span>
 					<span class="address">{user}@{address}</span>
+					<span class="login" aria-hidden="true">Log in</span>
 				</button>
 			</li>
 		{/each}
@@ -123,7 +142,7 @@
 	.name {
 		/* The letters sit low in their line and off its edge. */
 		translate: -0.04em -0.04em;
-		font: 400 clamp(3.5rem, min(9.4vw, 14svh), 11rem) / 1 var(--display);
+		font: 400 clamp(3.25rem, min(7.5vw, 11svh), 10rem) / 1 var(--display);
 	}
 
 	.address {
@@ -131,11 +150,46 @@
 		font-weight: 500;
 	}
 
+	/* The way in, on the chosen row only. The address moves over to let it in. */
+	.login {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
+		.address {
+			margin-inline-start: auto;
+			translate: 9rem 0;
+			transition: translate 260ms var(--ease);
+		}
+
+		.login {
+			display: grid;
+			place-items: center;
+			width: 7rem;
+			height: 3rem;
+			border-radius: 999px;
+			background: var(--plum);
+			color: #fff;
+			font-weight: 600;
+			scale: 0;
+			transition: scale 200ms var(--ease);
+		}
+
+		.selected .address {
+			translate: 0;
+		}
+
+		.selected .login {
+			scale: 1;
+			transition: scale 400ms var(--spring);
+		}
+	}
+
 	li .face {
 		position: absolute;
-		right: 34%;
+		right: 41%;
 		bottom: 0;
-		width: clamp(6.5rem, min(13vw, 19svh), 15rem);
+		width: clamp(6rem, min(11vw, 15.5svh), 14rem);
 		/* There is one mascot: it ducks out of a row and jumps up in the next. */
 		translate: 0 110%;
 		transition: translate 260ms var(--ease);
@@ -221,7 +275,9 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.terminal,
-		li .face {
+		li .face,
+		.address,
+		.login {
 			transition: none;
 		}
 	}

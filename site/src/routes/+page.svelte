@@ -57,11 +57,16 @@
 </svelte:head>
 
 <section class="hero">
-	<h1>Click a server. You’re logged in.</h1>
-	<p>
-		Svrnas is a tiny Mac app that keeps your SSH servers in the top bar and opens them in the Rex
-		terminal. This is how it feels.
-	</p>
+	<div class="opening">
+		<h1><span>Click a server.</span> <span>You’re logged in.</span></h1>
+		<div class="pitch">
+			<p>
+				Svrnas keeps your SSH servers in the Mac top bar and opens them in the Rex terminal. Try it
+				right here.
+			</p>
+			<p class="start"><a class="solid" href="#install">Install Svrnas</a> Free, for macOS 14 or later</p>
+		</div>
+	</div>
 	<Servers />
 </section>
 
@@ -129,20 +134,43 @@
 		padding: 0;
 	}
 
-	.hero h1,
-	.hero > p {
-		margin-inline: var(--side);
+	.opening {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1.25rem 2.5rem;
+		padding: 0.25rem var(--side) 2rem;
 	}
 
-	.hero h1 {
-		margin-top: 1rem;
-		font-size: clamp(2.5rem, 5vw, 4.75rem);
+	/* As large as fits beside the pitch, with the list still on the first screen. */
+	h1 {
+		font-size: max(min(12.3vw, 3.5rem), min(9vw, 17svh, 13rem));
 	}
 
-	.hero > p {
-		max-width: 56ch;
-		margin-block: 0.875rem 2rem;
+	h1 span {
+		display: block;
+		white-space: nowrap;
+	}
+
+	.pitch {
+		flex: 1 1 18rem;
+		max-width: 27rem;
 		font-size: 1.125rem;
+	}
+
+	.start {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 1.125rem;
+		font-size: 1rem;
+	}
+
+	.start a {
+		background: light-dark(var(--plum), var(--yellow));
+		color: light-dark(#fff, var(--plum));
 	}
 
 	.app h2,
@@ -271,13 +299,16 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.hero h1,
-		.hero > p {
-			animation: arrive 900ms var(--ease) both;
+		h1 span {
+			animation: lift 900ms var(--ease) both;
 		}
 
-		.hero > p {
-			animation-delay: 120ms;
+		h1 span + span {
+			animation-delay: 110ms;
+		}
+
+		.pitch {
+			animation: arrive 900ms 260ms var(--ease) both;
 		}
 
 		/* The screenshots swing up into place as they are scrolled to. */
@@ -292,6 +323,18 @@
 				--from: -10deg;
 				--far: 22rem;
 			}
+		}
+	}
+
+	/* Each line comes up from behind its own bottom edge. */
+	@keyframes lift {
+		from {
+			clip-path: inset(0 0 100%);
+			translate: 0 100%;
+		}
+
+		to {
+			clip-path: inset(-10% 0 -20%);
 		}
 	}
 
