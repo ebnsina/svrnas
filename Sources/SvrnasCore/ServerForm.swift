@@ -9,6 +9,9 @@ public struct ServerForm: Equatable, Sendable {
   public var usesKey = false
   public var password = ""
   public var keyPath = ""
+  public var pastesKey = false
+  public var keyText = ""
+  public var keyFileName = ""
   public let editing: Server?
 
   public init(editing server: Server? = nil) {
@@ -27,6 +30,17 @@ public struct ServerForm: Equatable, Sendable {
   /// The password to store, or nil when there is none or the saved one stays.
   public var newPassword: String? { usesKey || password.isEmpty ? nil : password }
 
+  public var suggestedKeyFileName: String {
+    let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+    return PastedKey.suggestedName(for: typed.isEmpty ? address : typed)
+  }
+
+  /// The key to save as a file, or nil when none was pasted.
+  public func pastedKey() throws -> PastedKey? {
+    guard usesKey && pastesKey else { return nil }
+    return try PastedKey(text: keyText, name: keyFileName, suggested: suggestedKeyFileName)
+  }
+
   public func validated() throws -> Server {
     let address = try Self.word(address, label: "address")
     guard !address.contains("@") else {
@@ -40,7 +54,9 @@ public struct ServerForm: Equatable, Sendable {
     let username = try Self.word(username, label: "username")
 
     var key: String?
-    if usesKey {
+    if let pasted = try pastedKey() {
+      key = pasted.file.path
+    } else if usesKey {
       let path = (keyPath.trimmingCharacters(in: .whitespaces) as NSString).expandingTildeInPath
       var isFolder: ObjCBool = false
       guard FileManager.default.fileExists(atPath: path, isDirectory: &isFolder), !isFolder.boolValue

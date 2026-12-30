@@ -219,3 +219,100 @@ private func filledForm(_ change: (inout ServerForm) -> Void = { _ in }) -> Serv
         == Rex.existingTab(from: Data(inspected.utf8)))
   }
 }
+
+@Suite struct PastedKeyTests {
+  let folder = URL.temporaryDirectory.appending(path: "svrnas-keys-\(UUID())")
+
+  /// Makes a real key pair and returns its private and public text.
+  private func makeKey(passphrase: String = "", type: [String] = ["-t", "ed25519"]) throws -> (
+    secret: String, open: String
+  ) {
+    let source = folder.appending(path: "made/key")
+    try FileManager.default.createDirectory(
+      at: source.deletingLastPathComponent(), withIntermediateDirectories: true)
+    let keygen = Process()
+    keygen.executableURL = URL(filePath: "/usr/bin/ssh-keygen")
+    keygen.arguments = ["-q", "-N", passphrase, "-f", source.path] + type
+    try keygen.run()
+    keygen.waitUntilExit()
+    return (
+      try String(contentsOf: source, encoding: .utf8),
+      try String(contentsOf: source.appendingPathExtension("pub"), encoding: .utf8)
+    )
+  }
+
+  private func key(_ text: String, name: String = "") throws -> PastedKey {
+    try PastedKey(text: text, name: name, suggested: "svrnas_blog", folder: folder)
+  }
+
+  @Test func savesTheKeyForItsOwnerOnlyHoweverItWasPasted() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let secret = try makeKey().secret
+    let messy = "\n  " + secret.replacingOccurrences(of: "\n", with: "\r\n  ")
+    let pasted = try key(messy)
+    try pasted.write()
+    #expect(pasted.file.lastPathComponent == "svrnas_blog")
+    #expect(try String(contentsOf: pasted.file, encoding: .utf8) == secret)
+    let mode = try FileManager.default.attributesOfItem(atPath: pasted.file.path)[.posixPermissions]
+    #expect(mode as? Int == 0o600)
+  }
+
+  @Test(arguments: [["-t", "ed25519"], ["-t", "rsa", "-m", "PEM"]])
+  func keysWithAPassphraseAreAccepted(type: [String]) throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let secret = try makeKey(passphrase: "words", type: type).secret
+    let pasted = try key(secret)
+    try pasted.write()
+    #expect(try String(contentsOf: pasted.file, encoding: .utf8) == secret)
+  }
+
+  @Test func aKeyThatWasCutShortLeavesNoFile() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    var lines = try makeKey().secret.split(separator: "\n")
+    #expect(throws: UserError.self) { try key(lines.dropLast().joined(separator: "\n")) }
+    lines.remove(at: 2)
+    let pasted = try key(lines.joined(separator: "\n"))
+    #expect(throws: UserError.self) { try pasted.write() }
+    #expect(!FileManager.default.fileExists(atPath: pasted.file.path))
+  }
+
+  @Test func thePublicKeyAndOtherTextAreRefused() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let open = try makeKey().open
+    for text in ["", "hello", open] { #expect(throws: UserError.self) { try key(text) } }
+  }
+
+  @Test func neverReplacesAFile() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let secret = try makeKey().secret
+    let file = folder.appending(path: "mine")
+    try Data("precious".utf8).write(to: file)
+    #expect(throws: UserError.self) { try key(secret, name: "mine").write() }
+    #expect(try String(contentsOf: file, encoding: .utf8) == "precious")
+    for name in ["../mine", ".hidden", "-f", "config", "known_hosts"] {
+      #expect(throws: UserError.self) { try key(secret, name: name) }
+    }
+  }
+
+  @Test func suggestsAFreeNameFromTheServer() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    #expect(PastedKey.suggestedName(for: "Blog server", in: folder) == "svrnas_blog_server")
+    try Data().write(to: folder.appending(path: "svrnas_blog_server"))
+    #expect(PastedKey.suggestedName(for: "Blog server", in: folder) == "svrnas_blog_server_2")
+    #expect(PastedKey.suggestedName(for: "../", in: folder) == "svrnas")
+  }
+
+  @Test @MainActor func aServerThatCannotBeSavedLeavesNoKeyBehind() throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let pasted = try key(makeKey().secret)
+    // The list's folder is a file here, so writing the list fails.
+    let blocker = folder.appending(path: "blocker")
+    try Data().write(to: blocker)
+    let store = ServerStore(
+      file: blocker.appending(path: "servers.json"), keychain: Keychain(service: "com.ebnsina.svrnas.tests"))
+    let server = Server(name: "a", address: "a", username: "a", keyPath: pasted.file.path)
+    #expect(throws: (any Error).self) { try store.save(server, password: nil, key: pasted) }
+    #expect(!FileManager.default.fileExists(atPath: pasted.file.path))
+  }
+}

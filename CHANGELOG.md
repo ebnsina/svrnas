@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 (Dec 30, 2026)
+
+- Paste a private key when adding a server. Svrnas checks it and saves it as a file in your .ssh folder that only you can read.
+
 ## 1.3.1 (Dec 29, 2026)
 
 - A calmer list: an open search line, softer highlight, and no cut-off focus frame around a server.

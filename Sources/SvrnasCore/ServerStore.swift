@@ -25,10 +25,16 @@ public final class ServerStore {
     }
   }
 
-  public func save(_ server: Server, password: String?) throws {
+  public func save(_ server: Server, password: String?, key: PastedKey? = nil) throws {
     if let loadError { throw loadError }
     if let password { try keychain.save(password, for: server.id, label: server.name) }
-    try write(servers.filter { $0.id != server.id } + [server])
+    try key?.write()
+    do {
+      try write(servers.filter { $0.id != server.id } + [server])
+    } catch {
+      key?.remove()
+      throw error
+    }
     if server.keyPath != nil { try keychain.delete(server.id) }
   }
 

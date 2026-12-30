@@ -87,7 +87,9 @@ final class PanelModel {
 
   func saveForm() {
     guard let form else { return }
-    attempt { try store.save(form.validated(), password: form.newPassword) }
+    attempt {
+      try store.save(form.validated(), password: form.newPassword, key: form.pastedKey())
+    }
   }
 
   func deleteEdited() {
