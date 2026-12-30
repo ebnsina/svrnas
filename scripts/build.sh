@@ -11,7 +11,8 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$("${build[@]}" --show-bin-path)/Svrnas" "$app/Contents/MacOS/"
 cp Info.plist "$app/Contents/"
 cp AppIcon.icns "$app/Contents/Resources/"
-codesign --force --sign - "$app"
+# The hardened runtime keeps other programs from loading code into the app, which can read the passwords.
+codesign --force --options runtime --sign - "$app"
 
 if [[ "${1:-}" == "--install" ]]; then
   pkill -x Svrnas || true

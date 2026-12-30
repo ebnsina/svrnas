@@ -166,9 +166,61 @@ private func filledForm(_ change: (inout ServerForm) -> Void = { _ in }) -> Serv
   }
 
   @Test func onlyPasswordQuestionsAreAnswered() {
-    #expect(throws: UserError.self) {
-      try SSHCommand.answer(prompt: "Verification code:", serverID: server.id.uuidString)
+    let id = UUID()
+    let keychain = Keychain(service: "com.ebnsina.svrnas.tests")
+    let ssh = RunningProgram(
+      path: SSHCommand.program,
+      arguments: [SSHCommand.program] + SSHCommand.arguments(for: server))
+    #expect(throws: UserError("This server asked for something other than a password: Code \(id)")) {
+      try SSHCommand.answer(prompt: "Code \(id)", server: server, asker: ssh, keychain: keychain)
     }
+  }
+
+  // Any program could start Svrnas with a server's id and be handed its password.
+  @Test func onlyTheServersOwnLoginGetsThePassword() throws {
+    let service = "com.ebnsina.svrnas.tests.\(UUID())"
+    let keychain = Keychain(service: service)
+    try keychain.save("secret", for: server.id, label: "test")
+    defer { try? keychain.delete(server.id) }
+    func answer(_ asker: RunningProgram?) throws -> String {
+      try SSHCommand.answer(
+        prompt: "ubuntu's password:", server: server, asker: asker, keychain: keychain)
+    }
+    let ssh = SSHCommand.program
+    let login = [ssh] + SSHCommand.arguments(for: server)
+    #expect(try answer(RunningProgram(path: ssh, arguments: login)) == "secret")
+
+    var elsewhere = server
+    elsewhere.address = "evil.example.com"
+    for asker in [
+      nil,
+      RunningProgram(path: "/bin/sh", arguments: login),
+      RunningProgram(path: "/tmp/ssh", arguments: login),
+      RunningProgram(path: ssh, arguments: [ssh] + SSHCommand.arguments(for: elsewhere)),
+      RunningProgram(path: ssh, arguments: [ssh, "-o", "ProxyCommand=x"] + login.dropFirst()),
+      RunningProgram(path: ssh, arguments: login + ["id"]),
+    ] {
+      #expect(throws: UserError("Only a login started by Svrnas can use the saved password.")) {
+        try answer(asker)
+      }
+    }
+    // The real parent of this test isn't ssh.
+    #expect(throws: UserError.self) {
+      try SSHCommand.answer(prompt: "password:", server: server, keychain: keychain)
+    }
+  }
+
+  @Test func aRunningProgramIsReadAsItWasStarted() throws {
+    let process = Process()
+    process.executableURL = URL(filePath: "/bin/sh")
+    process.arguments = ["-c", "read -r _; exit 0", "two words", "", "é"]
+    process.standardInput = Pipe()
+    try process.run()
+    defer { process.terminate() }
+    let program = try #require(RunningProgram(pid: process.processIdentifier))
+    #expect(program.path == "/bin/sh")
+    #expect(program.arguments == ["/bin/sh", "-c", "read -r _; exit 0", "two words", "", "é"])
+    #expect(RunningProgram(pid: -1) == nil)
   }
 
   @Test func picksTheSessionShownByRexOnThisMac() throws {

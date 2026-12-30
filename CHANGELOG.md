@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2 (Dec 30, 2026)
+
+- Security: Svrnas gives a saved password only to a login it started for that server. Before, another program on your Mac could ask Svrnas for it.
+- Security: other programs can no longer load their own code into Svrnas.
+
 ## 1.7.1 (Dec 30, 2026)
 
 - Show the password you're typing or pasting, to check it before you save.
