@@ -91,6 +91,13 @@ for (const [width, height] of [
 	});
 }
 
+for (const width of [320, 390, 768]) {
+	test(`the page doesn't slide sideways while things move: ${width}`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+	});
+}
+
 test('the theme is remembered', async ({ page }) => {
 	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
 	await page.reload();
