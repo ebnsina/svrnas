@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.6.1 (Dec 30, 2026)
+## 1.7.0 (Dec 30, 2026)
 
+- Download Svrnas from GitHub: no Xcode needed, for Apple silicon and Intel Macs.
+- When a server refuses a login, the terminal says what that means and where to enter the password or key again.
 - The icon is now on dark forest green, to match the website.
 
 ## 1.6.0 (Dec 30, 2026)

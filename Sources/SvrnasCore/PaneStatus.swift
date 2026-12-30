@@ -23,8 +23,9 @@ struct PaneStatus: Decodable {
       guard parts.count == 3, parts[2].drop(while: { $0 == " " }) == command,
         let pid = Int(parts[0]), let parent = Int(parts[1])
       else { return false }
-      // Typed at a prompt, ssh is the foreground program; in Svrnas's own tab it runs under the tab's shell.
-      return pid == foreground?.pid || parent == child?.pid
+      // ssh runs under a small shell: the foreground program at a prompt, the pane's own in Svrnas's tab.
+      // Versions before 1.7 ran ssh itself at a prompt.
+      return pid == foreground?.pid || parent == foreground?.pid || parent == child?.pid
     }
   }
 }

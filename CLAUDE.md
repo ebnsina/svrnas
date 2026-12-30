@@ -3,12 +3,13 @@
 Mac top bar app (Swift, SwiftUI in an NSPopover): click a saved server, get logged in in Rex.
 
 - Test: `swift test`. Build: `scripts/build.sh`; add `--install` to replace the copy in `/Applications`.
+- Release: raise both versions in `Info.plist`, add the changelog section, merge, then push the tag `v<version>`; `.github/workflows/release.yml` builds and publishes `Svrnas.zip`, which the website links to.
 - `SvrnasCore` holds all logic and is tested; `Svrnas` is only the panel. No third-party packages.
 - Native app: system font and controls, not Sina UI.
 
 ## Gotchas
 
-- The program has three jobs. With `SVRNAS_SERVER_ID` set, `main.swift` prints that server's password for ssh (`SSH_ASKPASS`) and exits. As `Svrnas connect <id>`, typed into a free pane, it becomes that server's ssh. Otherwise it is the app.
+- The program has three jobs. With `SVRNAS_SERVER_ID` set, `main.swift` prints that server's password for ssh (`SSH_ASKPASS`) and exits. As `Svrnas connect <id>`, typed into a free pane, it becomes a small shell that runs that server's ssh and explains a failure. Otherwise it is the app.
 - Rex saves `--env` values with the tab, so pass only the server id, never a password.
 - `SSH_ASKPASS_REQUIRE=force` sends every ssh question to the app. Only password questions are answered.
 - The app is signed ad hoc, so the Keychain sees each rebuild as a new app and may ask for access again.
