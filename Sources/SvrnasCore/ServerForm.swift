@@ -8,6 +8,7 @@ public struct ServerForm: Equatable, Sendable {
   public var username = ""
   public var usesKey = false
   public var password = ""
+  public var showsPassword = false
   public var keyPath = ""
   public var pastesKey = false
   public var keyText = ""

@@ -5,7 +5,6 @@ struct ServerFormView: View {
   let model: PanelModel
   @Binding var form: ServerForm
   @State private var confirmingDelete = false
-  @State private var showsPassword = false
   @FocusState private var addressFocused: Bool
 
   var body: some View {
@@ -55,11 +54,11 @@ struct ServerFormView: View {
       // The saved password is never shown, so there is nothing to show until one is typed.
       field(
         "Password",
-        link: form.password.isEmpty ? nil : showsPassword ? "Hide password" : "Show password",
-        action: { showsPassword.toggle() }
+        link: form.password.isEmpty ? nil : form.showsPassword ? "Hide password" : "Show password",
+        action: { form.showsPassword.toggle() }
       ) {
         let prompt = Text(form.hasSavedPassword ? "Leave empty to keep the saved one" : "")
-        if showsPassword {
+        if form.showsPassword {
           TextField("Password", text: $form.password, prompt: prompt).autocorrectionDisabled()
         } else {
           SecureField("Password", text: $form.password, prompt: prompt)

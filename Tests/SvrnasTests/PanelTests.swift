@@ -28,42 +28,26 @@ import Testing
   }
 }
 
-/// The link swaps the hidden field for a readable one, which must keep the text.
-@Test @MainActor func showingAndHidingThePasswordKeepsTheText() async throws {
+/// Showing the password swaps the hidden field for a readable one, which must keep the text.
+@Test @MainActor func aShownPasswordKeepsItsTextAndIsHiddenWhenThePanelReopens() async throws {
   _ = NSApplication.shared
   let model = PanelModel()
   let window = NSWindow(contentViewController: NSHostingController(rootView: PanelView(model: model)))
-  // Clicks only work in a window that is open, so it opens outside the screen and behind the others.
-  window.styleMask = [.borderless]
-  window.setFrameOrigin(NSPoint(x: -6000, y: -6000))
-  window.orderBack(nil)
-  defer { window.orderOut(nil) }
-  model.edit(nil)
-  model.form?.password = "secret "
-
   func fields(in view: NSView) -> [NSTextField] {
     [view as? NSTextField].compactMap { $0 } + view.subviews.flatMap(fields)
   }
-  func passwordField() async throws -> NSTextField {
-    try await Task.sleep(for: .milliseconds(300))
+  func expectPassword(hidden: Bool) async throws {
     window.layoutIfNeeded()
-    return try #require(fields(in: window.contentView!).last { $0.isEditable })
-  }
-  for hidden in [true, false] {
-    let field = try await passwordField()
+    try await Task.sleep(for: .milliseconds(100))
+    let field = try #require(fields(in: window.contentView!).last { $0.isEditable })
     #expect(field is NSSecureTextField == hidden)
-    let box = field.convert(field.bounds, to: nil)
-    for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-      window.sendEvent(
-        try #require(
-          NSEvent.mouseEvent(
-            with: type, location: NSPoint(x: box.maxX - 25, y: box.maxY + 12), modifierFlags: [],
-            timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
-            context: nil, eventNumber: 0, clickCount: 1, pressure: 1)))
-      try await Task.sleep(for: .milliseconds(50))
-    }
-    let swapped = try await passwordField()
-    #expect(swapped is NSSecureTextField != hidden)
-    #expect(swapped.stringValue == "secret ")
+    #expect(field.stringValue == "secret ")
   }
+  model.edit(nil)
+  model.form?.password = "secret "
+  try await expectPassword(hidden: true)
+  model.form?.showsPassword = true
+  try await expectPassword(hidden: false)
+  model.panelWillOpen()
+  try await expectPassword(hidden: true)
 }

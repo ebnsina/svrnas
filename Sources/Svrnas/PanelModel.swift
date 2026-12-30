@@ -44,6 +44,8 @@ final class PanelModel {
   func panelWillOpen() {
     openCount += 1
     if form == nil { query = "" }
+    // The form is kept while the panel is closed, but someone else may be looking when it opens again.
+    form?.showsPassword = false
   }
 
   func moveSelection(by step: Int) {
