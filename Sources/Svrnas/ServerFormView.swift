@@ -28,10 +28,26 @@ struct ServerFormView: View {
     .labelsHidden()
 
     if form.usesKey {
-      field("Key file") {
-        HStack {
-          TextField("Key file", text: $form.keyPath, prompt: Text("~/.ssh/id_ed25519"))
-          Button("Choose…") { if let path = model.chooseKey() { form.keyPath = path } }
+      if form.pastesKey {
+        field("Private key", switchTo: "Use a file instead") {
+          TextEditor(text: $form.keyText)
+            .font(.system(size: 11, design: .monospaced))
+            .autocorrectionDisabled()
+            .scrollContentBackground(.hidden)
+            .padding(6)
+            .frame(height: 110)
+            .background(.primary.opacity(0.06), in: .rect(cornerRadius: 6))
+            .accessibilityLabel("Private key")
+        }
+        field("Save as, in your .ssh folder") {
+          TextField("File name", text: $form.keyFileName, prompt: Text(form.suggestedKeyFileName))
+        }
+      } else {
+        field("Key file", switchTo: "Paste a key instead") {
+          HStack {
+            TextField("Key file", text: $form.keyPath, prompt: Text("~/.ssh/id_ed25519"))
+            Button("Choose…") { if let path = model.chooseKey() { form.keyPath = path } }
+          }
         }
       }
     } else {
@@ -66,9 +82,19 @@ struct ServerFormView: View {
     }
   }
 
-  private func field(_ label: String, @ViewBuilder control: () -> some View) -> some View {
+  /// `switchTo` adds a link that swaps between choosing a key file and pasting a key.
+  private func field(
+    _ label: String, switchTo other: String? = nil, @ViewBuilder control: () -> some View
+  ) -> some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text(label).font(.callout).foregroundStyle(.secondary).accessibilityHidden(true)
+      HStack {
+        Text(label).foregroundStyle(.secondary).accessibilityHidden(true)
+        if let other {
+          Spacer()
+          Button(other) { form.pastesKey.toggle() }.buttonStyle(.link)
+        }
+      }
+      .font(.callout)
       control().textFieldStyle(.roundedBorder).labelsHidden()
     }
   }

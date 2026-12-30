@@ -37,7 +37,7 @@ export const features = [
 	{
 		icon: 'key',
 		title: 'Password or SSH key',
-		text: 'Each server uses the one it needs. Key logins also follow your SSH config.'
+		text: 'Choose a key file or paste a key, and it’s saved in your .ssh folder for you.'
 	},
 	{
 		icon: 'shield',

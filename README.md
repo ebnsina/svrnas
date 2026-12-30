@@ -7,7 +7,7 @@ A tiny Mac top bar app for people who use the Rex terminal: save your servers on
 ## Features
 
 - Search and connect from the top bar: type a few letters, press Enter.
-- Log in with a password or an SSH key.
+- Log in with a password or an SSH key. Choose a key file, or paste a key and it's saved as one in `~/.ssh`.
 - Passwords stay in the macOS Keychain, never in a file, a command or the terminal.
 - A server whose identity has changed is refused, with a warning in the tab.
 - About 1 MB, with no third-party libraries.
