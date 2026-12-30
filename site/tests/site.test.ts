@@ -28,6 +28,40 @@ test('the list works from the keyboard', async ({ page }) => {
 	await expect(page.getByRole('button', { name: 'Media ubuntu' })).toBeFocused();
 });
 
+test('scrolling types the command, then offers one click', async ({ page }) => {
+	const scene = page.getByRole('region', { name: 'The same login, by hand' });
+	await expect(scene).toContainText('0 characters');
+	const scrollTo = (share: number) =>
+		scene.evaluate((node, share) => {
+			const top = node.getBoundingClientRect().top + scrollY;
+			window.scrollTo({ top: top + (node.clientHeight - innerHeight) * share, behavior: 'instant' });
+		}, share);
+	await scrollTo(0.36);
+	await expect(scene).toContainText('29 characters');
+	await scrollTo(1);
+	await expect(scene).toContainText('58 characters');
+	await expect(scene.locator('.click')).toHaveClass(/on/);
+});
+
+test('the install film plays once it is reached, and again on request', async ({ page }) => {
+	const now = page.locator('.film li.now');
+	await page.locator('.film .stage').scrollIntoViewIfNeeded();
+	await expect(now).toContainText('Copy the command');
+	await expect(now).toContainText('Paste it', { timeout: 5000 });
+	await expect(now).toContainText('Look up', { timeout: 8000 });
+	await page.getByRole('button', { name: 'Play it again' }).click();
+	await expect(now).toContainText('Copy the command');
+});
+
+test('without motion everything is simply there', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.reload();
+	await page.locator('html[data-ready]').waitFor();
+	await expect(page.getByText('58 characters')).toBeVisible();
+	await expect(page.locator('.film li.now')).toContainText('Look up');
+	await expect(page.locator('[data-reveal]')).toHaveCount(0);
+});
+
 test('the theme is remembered', async ({ page }) => {
 	await page.getByRole('button', { name: 'Switch between light and dark' }).click();
 	await page.reload();

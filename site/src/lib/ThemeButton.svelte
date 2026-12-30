@@ -1,12 +1,18 @@
 <script lang="ts">
+	import { still } from './motion.ts';
+
 	/** Swaps light and dark. app.html applies the saved choice before the page shows. */
 	function swap() {
 		const root = document.documentElement;
 		const now =
 			root.dataset.theme ??
 			(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		root.dataset.theme = now === 'dark' ? 'light' : 'dark';
-		localStorage.setItem('theme', root.dataset.theme);
+		const next = now === 'dark' ? 'light' : 'dark';
+		localStorage.setItem('theme', next);
+		const apply = () => (root.dataset.theme = next);
+		// Fades the whole page from one theme to the other where the browser can.
+		if (document.startViewTransition && !still()) document.startViewTransition(apply);
+		else apply();
 	}
 </script>
 

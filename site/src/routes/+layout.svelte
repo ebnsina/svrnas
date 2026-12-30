@@ -1,7 +1,8 @@
 <script lang="ts">
 	import '../app.css';
-	import font from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+	import font from '@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2?url';
 	import { asset, resolve } from '$app/paths';
+	import Logo from '#lib/Logo.svelte';
 	import { site } from '#lib/content.ts';
 	import ThemeButton from '#lib/ThemeButton.svelte';
 	import type { LayoutProps } from './$types';
@@ -24,7 +25,7 @@
 <a class="skip" href="#content">Skip to content</a>
 
 <header>
-	<a class="brand" href={home}>{site.name}</a>
+	<a class="brand" href={home}><span><Logo /></span>{site.name}</a>
 	<nav aria-label="Main">
 		<a href={site.repository}>GitHub</a>
 		<a href="{home}#install">Install</a>
@@ -95,12 +96,20 @@
 	}
 
 	.brand {
-		font: 800 1.75rem/1 var(--display);
-		letter-spacing: -0.04em;
+		font: 400 1.625rem/1 var(--display);
 	}
 
-	/* The last block, which the little server looks over. */
+	.brand {
+		gap: 0.625rem;
+	}
+
+	.brand span {
+		width: 2.25rem;
+	}
+
+	/* The last block, which the little server stands behind. */
 	footer {
+		position: relative;
 		padding-block: 1.5rem;
 		background: var(--plum);
 		color: #fff;

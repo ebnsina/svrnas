@@ -1,13 +1,13 @@
-@import '@fontsource-variable/gabarito';
-@import '@fontsource-variable/instrument-sans';
-@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/caprasimo/400.css';
+@import '@fontsource-variable/funnel-sans';
+@import '@fontsource-variable/geist-mono';
 
 :root {
 	color-scheme: light dark;
 
-	--display: 'Gabarito Variable', system-ui, sans-serif;
-	--text: 'Instrument Sans Variable', system-ui, sans-serif;
-	--code: 'DM Mono', ui-monospace, monospace;
+	--display: 'Caprasimo', Georgia, serif;
+	--text: 'Funnel Sans Variable', system-ui, sans-serif;
+	--code: 'Geist Mono Variable', ui-monospace, monospace;
 
 	/* Flat poster colors. Plum reads on every one of them, so it is the ink in both themes. */
 	--plum: #241a35;
@@ -23,6 +23,8 @@
 
 	--side: clamp(1.25rem, 3.4vw, 4rem);
 	--ease: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Goes a little too far and settles. For the characters and what they bring. */
+	--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root[data-theme='light'] {
@@ -69,6 +71,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	font-synthesis: none;
 }
 
 h1,
@@ -80,9 +83,10 @@ p {
 h1,
 h2 {
 	font-family: var(--display);
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.03em;
+	/* Caprasimo has this one weight. */
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 
@@ -117,7 +121,7 @@ button {
 	border-radius: 999px;
 	background: var(--plum);
 	color: #fff;
-	font: 600 1.0625rem/1 var(--display);
+	font: 600 1.0625rem/1 var(--text);
 	text-decoration: none;
 	transition: scale 120ms var(--ease);
 }
@@ -134,6 +138,29 @@ button {
 ::selection {
 	background: var(--plum);
 	color: var(--yellow);
+}
+
+/* motion.ts marks what is still below the screen, then lets it in. `--turn` counts turns within a group. */
+[data-reveal='wait'] {
+	opacity: 0;
+	translate: 0 4rem;
+}
+
+[data-reveal='go'] {
+	transition:
+		opacity 700ms calc(var(--turn, 0) * 90ms) var(--ease),
+		translate 900ms calc(var(--turn, 0) * 90ms) var(--ease);
+}
+
+[data-reveal='wait'] .pop {
+	scale: 0;
+	rotate: -25deg;
+}
+
+[data-reveal='go'] .pop {
+	transition:
+		scale 700ms calc(120ms + var(--turn, 0) * 90ms) var(--spring),
+		rotate 700ms calc(120ms + var(--turn, 0) * 90ms) var(--spring);
 }
 
 @media (prefers-reduced-motion: reduce) {

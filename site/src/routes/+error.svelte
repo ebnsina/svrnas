@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Face from '#lib/Face.svelte';
+	import Logo from '#lib/Logo.svelte';
 
 	const missing = $derived(page.status === 404);
 	const title = $derived(missing ? 'This page doesn’t exist' : 'Something went wrong');
@@ -13,7 +13,7 @@
 </svelte:head>
 
 <div>
-	<span class="face"><Face /></span>
+	<span class="face"><Logo /></span>
 	<h1>{title}</h1>
 	<p>
 		{missing
@@ -35,7 +35,6 @@
 	}
 
 	.face {
-		--eyes: var(--page);
 		width: 7rem;
 	}
 
