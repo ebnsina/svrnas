@@ -83,13 +83,22 @@ public enum SSHCommand {
   }
 
   /// Answers ssh's question. Anything but a password question (a one-time code, say) gets no answer.
-  public static func answer(prompt: String, serverID: String, keychain: Keychain = Keychain())
+  public static func answer(prompt: String, server: Server, keychain: Keychain = Keychain())
     throws -> String
   {
+    try answer(
+      prompt: prompt, server: server, asker: RunningProgram(pid: getppid()), keychain: keychain)
+  }
+
+  static func answer(
+    prompt: String, server: Server, asker: RunningProgram?, keychain: Keychain
+  ) throws -> String {
+    // The Keychain trusts Svrnas, so without this any program could start Svrnas and be given the password.
+    guard asker == RunningProgram(path: program, arguments: [program] + arguments(for: server))
+    else { throw UserError("Only a login started by Svrnas can use the saved password.") }
     guard prompt.localizedCaseInsensitiveContains("password") else {
       throw UserError("This server asked for something other than a password: \(prompt)")
     }
-    guard let id = UUID(uuidString: serverID) else { throw UserError("Unknown server.") }
-    return try keychain.password(for: id)
+    return try keychain.password(for: server.id)
   }
 }
