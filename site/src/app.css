@@ -75,7 +75,10 @@ h2 span {
 	font-weight: 400;
 }
 
-code {
+/* Sina UI draws a box behind code; here it always sits in a terminal, a field or a sentence of its own. */
+body code {
+	padding: 0;
+	background: none;
 	font-family: var(--font-code);
 	font-size: 0.875em;
 }

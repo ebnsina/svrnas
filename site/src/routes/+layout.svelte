@@ -2,10 +2,11 @@
 	import '../app.css';
 	import font from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 	import { asset, resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { site } from '#lib/content.ts';
 	import Mascot from '#lib/Mascot.svelte';
 	import ThemeSwitch from '#lib/ThemeSwitch.svelte';
-	import Button from '#lib/ui/Button.svelte';
+	import { session } from '#lib/session.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -32,7 +33,20 @@
 		<a href="{home}#features">Features</a>
 		<a href="{home}#questions">Questions</a>
 	</nav>
-	<div class="action"><Button variant="outline" href={site.repository}>GitHub</Button></div>
+	<div class="extras">
+		<a href={site.repository}>GitHub</a>
+		{#if page.route.id === '/'}
+			<button
+				aria-label="Svrnas servers"
+				aria-expanded={session.open}
+				aria-controls="panel"
+				onclick={() => (session.open = !session.open)}
+			>
+				<Mascot glyph size={20} />
+			</button>
+			<span class="clock" aria-hidden="true">9:41 AM</span>
+		{/if}
+	</div>
 </header>
 
 <main id="content" tabindex="-1">{@render children()}</main>
@@ -90,14 +104,17 @@
 		clip-path: inset(50%);
 	}
 
+	/* The site's header is the Mac's top bar, and the panel hangs from the icon in it. */
 	header {
+		position: relative;
+		z-index: 2;
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		grid-template-columns: auto 1fr auto;
 		align-items: center;
-		gap: 1rem;
-		max-width: 72rem;
-		margin: 0 auto;
-		padding: 1rem 1.5rem;
+		gap: 2rem;
+		padding: 0.125rem max(1.5rem, (100% - 72rem) / 2);
+		background: light-dark(rgb(255 255 255 / 0.6), rgb(10 12 34 / 0.55));
+		font-size: 0.9375rem;
 	}
 
 	.brand {
@@ -111,19 +128,57 @@
 		letter-spacing: -0.022em;
 	}
 
-	header nav {
-		display: flex;
-		gap: 2rem;
+	header .brand {
 		font-size: 0.9375rem;
 	}
 
-	header nav a,
+	header nav {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	header a,
+	header button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
 	li a {
 		color: var(--kit-ink-muted);
 	}
 
-	.action {
-		justify-self: end;
+	.extras {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.extras a {
+		margin-inline-end: 0.75rem;
+	}
+
+	/* 6.125rem from the edge to its middle, where Panel.svelte points its arrow. */
+	.extras button {
+		justify-content: center;
+		width: 2.25rem;
+		min-height: 2rem;
+		padding: 0;
+		border: 0;
+		border-radius: 7px;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.extras button[aria-expanded='true'] {
+		background: light-dark(rgb(22 24 43 / 0.13), rgb(255 255 255 / 0.2));
+	}
+
+	.clock {
+		width: 4.5rem;
+		text-align: end;
+		font-variant-numeric: tabular-nums;
 	}
 
 	footer {
@@ -182,6 +237,11 @@
 
 	@media (hover: hover) and (pointer: fine) {
 		header nav a:hover,
+		.extras a:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.3em;
+		}
+
 		li a:hover {
 			color: var(--kit-ink);
 		}
@@ -201,6 +261,16 @@
 	@media (max-width: 48rem) {
 		header {
 			grid-template-columns: 1fr auto;
+			gap: 1rem;
+		}
+
+		.clock {
+			display: none;
+		}
+
+		.extras button {
+			width: 2.75rem;
+			min-height: 2.75rem;
 		}
 
 		header nav {

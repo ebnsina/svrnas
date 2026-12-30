@@ -8,14 +8,43 @@ export const servers = [
 export type Server = (typeof servers)[number];
 type Tab = { id: number; server: Server | null; fromPrompt: boolean };
 
-export class Session {
+class Session {
 	tabs = $state<Tab[]>([{ id: 0, server: null, fromPrompt: true }]);
 	active = $state(0);
 	note = $state('Click a server to log in.');
+	/** Whether the panel hangs from the top bar. */
+	open = $state(true);
+	selected = $state(0);
+	#query = $state('');
 	#next = 1;
 
 	get tab() {
 		return this.tabs.find((tab) => tab.id === this.active)!;
+	}
+
+	get query() {
+		return this.#query;
+	}
+
+	set query(value) {
+		this.#query = value;
+		this.selected = 0;
+	}
+
+	get results() {
+		const words = this.#query.toLowerCase().split(/\s+/);
+		return servers.filter(({ name, user, address }) =>
+			words.every((word) => `${name} ${user}@${address}`.toLowerCase().includes(word))
+		);
+	}
+
+	move(step: number) {
+		this.selected = Math.max(0, Math.min(this.selected + step, this.results.length - 1));
+	}
+
+	connectSelected() {
+		const server = this.results[this.selected];
+		if (server) this.connect(server);
 	}
 
 	connect(server: Server) {
@@ -46,3 +75,6 @@ export class Session {
 		}
 	}
 }
+
+/** One for the whole page: the top bar, the panel and the terminal share it. */
+export const session = new Session();

@@ -15,39 +15,34 @@ export const site = {
 
 export const steps = [
 	{
-		title: 'Save a server',
-		text: 'Its address, a username, and a password or SSH key. You only do this once.'
+		title: 'Your prompt is free',
+		text: 'It logs in right there. Log out and your own prompt is back.'
 	},
 	{
-		title: 'Click it',
-		text: 'Open the smiling server in the top bar. Type a few letters if the list is long, then press Enter.'
+		title: 'Your prompt is busy',
+		text: 'It opens a new tab, so nothing you’re running is touched.'
 	},
 	{
-		title: 'You’re in',
-		text: 'Rex comes forward, already logged in. Log out and your own prompt is back.'
+		title: 'You’re already logged in',
+		text: 'It takes you back to that tab instead of opening another.'
 	}
 ];
 
+export const keys = {
+	title: 'Paste a key, forget the file',
+	text: 'Paste a private key and Svrnas checks it, then saves it in your .ssh folder where only you can read it. Already have a key file, or just a password? Those work too.'
+};
+
+export const safety = {
+	title: 'It stops when something’s off',
+	text: 'If a server isn’t the one you met before, the login is refused and your password is never sent. Passwords live in the macOS Keychain, never in a file, a command or your shell’s history.'
+};
+
 export const features = [
-	{
-		icon: 'keychain',
-		title: 'Passwords stay in the Keychain',
-		text: 'They never go into a file, a command or your shell’s history.'
-	},
-	{
-		icon: 'key',
-		title: 'Password or SSH key',
-		text: 'Choose a key file or paste a key, and it’s saved in your .ssh folder for you.'
-	},
-	{
-		icon: 'shield',
-		title: 'Stops at a changed server',
-		text: 'If a server’s identity is not the one you met before, the login is refused.'
-	},
 	{
 		icon: 'keyboard',
 		title: 'All from the keyboard',
-		text: 'Search, arrow keys and Enter. The search field is ready when the panel opens.'
+		text: 'Type a few letters, press Enter. The search field is ready when the panel opens.'
 	},
 	{
 		icon: 'dock',

@@ -7,8 +7,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('a click goes where the app would take it', async ({ page }) => {
-	const demo = page.getByRole('group', { name: 'Try Svrnas' });
-	const server = (name: string) => demo.getByRole('listitem').getByRole('button', { name });
+	const panel = page.getByRole('group', { name: 'Try Svrnas' });
+	const demo = page.getByRole('group', { name: 'Terminal' });
+	const server = (name: string) => panel.getByRole('listitem').getByRole('button', { name });
 	const tabs = demo.locator('.tabs button');
 
 	await server('Blog').click();
@@ -29,6 +30,22 @@ test('a click goes where the app would take it', async ({ page }) => {
 	await tabs.last().click();
 	await demo.getByRole('button', { name: 'Log out' }).click();
 	await expect(tabs).toHaveText(['zsh']);
+});
+
+test('the panel opens from the top bar and finds servers by typing', async ({ page }) => {
+	const icon = page.getByRole('button', { name: 'Svrnas servers' });
+	const search = page.getByRole('textbox', { name: 'Find a server' });
+	await icon.click();
+	await expect(search).toBeHidden();
+	await icon.click();
+
+	await search.fill('nothing like it');
+	await expect(page.getByText('No server matches')).toBeVisible();
+	await search.press('Enter');
+	await search.fill('example.com');
+	await search.press('ArrowDown');
+	await search.press('Enter');
+	await expect(page.getByRole('group', { name: 'Terminal' })).toContainText('ubuntu@media');
 });
 
 test('the theme is remembered', async ({ page }) => {

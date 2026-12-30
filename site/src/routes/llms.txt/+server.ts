@@ -1,4 +1,4 @@
-import { features, questions, site, steps } from '#lib/content.ts';
+import { features, keys, questions, safety, site, steps } from '#lib/content.ts';
 
 export const prerender = true;
 
@@ -15,11 +15,13 @@ Install (macOS 14 or later, Xcode and Rex): \`${site.install}\`
 
 ## How it works
 
+Where a click logs in depends on the terminal:
+
 ${list(steps)}
 
 ## Features
 
-${list(features)}
+${list([keys, safety, ...features])}
 
 ## Questions
 
