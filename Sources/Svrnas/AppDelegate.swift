@@ -25,19 +25,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     model.closePanel = { [popover] in popover.performClose(nil) }
     model.showPanel = { [weak self] in self?.showAfterError() }
-    model.dockChanged = { [weak self] in self?.dockChanged() }
+    model.placementChanged = { [weak self] in self?.placementChanged() }
     model.chooseKey = { [weak self] in self?.chooseKey() }
 
     popover.contentViewController = hostedPanel()
     popover.behavior = .transient
     popover.animates = false
     NSApp.mainMenu = mainMenu()
-    if model.showsInDock { NSApp.setActivationPolicy(.regular) }
+    item.isVisible = model.placement.inTopBar
+    if model.placement.inDock { NSApp.setActivationPolicy(.regular) }
+    if !model.placement.inTopBar { showWindow() }
   }
 
   // Clicking the Dock icon opens the window; without one, opening the app again shows the panel.
   func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool {
-    model.showsInDock ? showWindow() : show()
+    model.placement.inDock ? showWindow() : show()
     return false
   }
 
@@ -74,16 +76,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   private func showAfterError() {
-    if model.showsInDock && window.isVisible {
+    if model.placement.inDock && window.isVisible {
       window.makeKeyAndOrderFront(nil)
     } else {
-      show()
+      model.placement.inTopBar ? show() : showWindow()
     }
   }
 
-  private func dockChanged() {
+  private func placementChanged() {
     popover.performClose(nil)
-    if model.showsInDock {
+    item.isVisible = model.placement.inTopBar
+    if model.placement.inDock {
       NSApp.setActivationPolicy(.regular)
       showWindow()
     } else {
@@ -94,7 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
   @objc private func showAbout() {
     model.showingAbout = true
-    if !popover.isShown { model.showsInDock ? showWindow() : show() }
+    if !popover.isShown { model.placement.inDock ? showWindow() : show() }
   }
 
   private func chooseKey() -> String? {

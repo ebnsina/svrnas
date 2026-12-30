@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 (Dec 30, 2026)
+
+- Choose where Svrnas lives in the settings menu: the top bar, the Dock, or both.
+
 ## 1.4.1 (Dec 30, 2026)
 
 - Fixed: saving or canceling a server could quit Svrnas, so its icon disappeared from the top bar.
