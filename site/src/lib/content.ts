@@ -10,6 +10,8 @@ export const site = {
 	repository: 'https://github.com/ebnsina/svrnas',
 	rex: 'https://www.superlogical.com/rex/docs/installation',
 	author: { name: 'Ebn Sina', url: 'https://github.com/ebnsina' },
+	download: 'https://github.com/ebnsina/svrnas/releases/latest/download/Svrnas.zip',
+	/** For people who would rather build it. */
 	install: 'git clone https://github.com/ebnsina/svrnas && svrnas/scripts/build.sh --install'
 };
 
@@ -36,8 +38,8 @@ export const facts = [
 	},
 	{
 		title: 'Size',
-		lead: 'About 1 MB, in the top bar, the Dock or both.',
-		text: 'No account, no tracking, no third-party code.'
+		lead: 'Under 1 MB to download.',
+		text: 'It lives in the top bar, the Dock or both. No account, no tracking, no third-party code.'
 	}
 ];
 
@@ -45,12 +47,17 @@ export const questions = [
 	{
 		value: 'cost',
 		title: 'What does Svrnas cost?',
-		text: 'Nothing. You build it on your own Mac from the source code on GitHub.'
+		text: 'Nothing. Download it and use it. The source code is on GitHub.'
 	},
 	{
 		value: 'needs',
 		title: 'What do I need to run it?',
-		text: 'A Mac with macOS 14 or later, Xcode to build the app, and the Rex terminal. Other terminals don’t work with it.'
+		text: 'A Mac with macOS 14 or later, Apple silicon or Intel, and the Rex terminal. Other terminals don’t work with it.'
+	},
+	{
+		value: 'warning',
+		title: 'Why does my Mac block it the first time?',
+		text: 'Apple only checks apps whose makers pay for a yearly registration, and Svrnas isn’t registered yet. If you’d rather not allow it, you can read the source code and build the app yourself.'
 	},
 	{
 		value: 'passwords',
@@ -65,7 +72,7 @@ export const questions = [
 	{
 		value: 'keychain-prompt',
 		title: 'Why does my Mac ask for Keychain access after an update?',
-		text: 'You build the app yourself, so macOS sees each new build as a new app. Choose Always Allow and it stops asking until the next update.'
+		text: 'Svrnas isn’t registered with Apple, so macOS sees each new version as a new app. Choose Always Allow and it stops asking until the next update.'
 	},
 	{
 		value: 'codes',

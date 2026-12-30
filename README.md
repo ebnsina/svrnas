@@ -10,17 +10,23 @@ A tiny Mac top bar app for people who use the Rex terminal: save your servers on
 - Log in with a password or an SSH key. Choose a key file, or paste a key and it's saved as one in `~/.ssh`.
 - Passwords stay in the macOS Keychain, never in a file, a command or the terminal.
 - A server whose identity has changed is refused, with a warning in the tab.
-- About 1 MB, with no third-party libraries.
+- Under 1 MB to download, with no third-party libraries.
 
 ## Getting started
 
-Needs macOS 14 or later, Xcode and [Rex](https://www.superlogical.com/rex/docs/installation).
+Needs macOS 14 or later and [Rex](https://www.superlogical.com/rex/docs/installation).
+
+1. [Download Svrnas.zip](https://github.com/ebnsina/svrnas/releases/latest/download/Svrnas.zip), for Apple silicon and Intel, and unzip it.
+2. Drag Svrnas to Applications and open it.
+3. macOS blocks it the first time, because the app isn't registered with Apple. Click Done, then go to System Settings → Privacy & Security and click **Open Anyway**.
+
+To start it at login, add it in System Settings → General → Login Items.
+
+Or build it yourself, with Xcode. This also copies it to `/Applications` and opens it:
 
 ```sh
 git clone https://github.com/ebnsina/svrnas && svrnas/scripts/build.sh --install
 ```
-
-This builds the app, copies it to `/Applications` and opens it. To start it at login, add it in System Settings → General → Login Items.
 
 To have Rex jump straight to a server's tab, turn on Remote Control in Rex under Settings → General.
 
@@ -39,7 +45,7 @@ Good to know:
 - The first connection to a server trusts it automatically.
 - Password logins ignore `~/.ssh/config`; key logins use it.
 - Password logins don't support one-time codes.
-- macOS may ask again for Keychain access after you rebuild the app.
+- macOS may ask again for Keychain access after an update.
 
 ## Development
 

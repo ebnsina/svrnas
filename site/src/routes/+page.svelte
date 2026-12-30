@@ -3,7 +3,6 @@
 	import { facts, questions, site } from '#lib/content.ts';
 	import ByHand from '#lib/ByHand.svelte';
 	import Character from '#lib/Character.svelte';
-	import InstallCommand from '#lib/InstallCommand.svelte';
 	import InstallFilm from '#lib/InstallFilm.svelte';
 	import { reveal } from '#lib/motion.ts';
 	import Servers from '#lib/Servers.svelte';
@@ -21,6 +20,7 @@
 			name: site.name,
 			description: site.description,
 			url: site.url,
+			downloadUrl: site.download,
 			image: `${site.url}og.png`,
 			applicationCategory: 'DeveloperApplication',
 			operatingSystem: 'macOS 14 or later',
@@ -64,7 +64,9 @@
 				Svrnas keeps your SSH servers in the Mac top bar and opens them in the Rex terminal. Try it
 				right here.
 			</p>
-			<p class="start"><a class="solid" href="#install">Install Svrnas</a> Free, for macOS 14 or later</p>
+			<p class="start"><a class="solid" href={site.download}>Download for Mac</a>
+				<span>Free, for macOS 14 or later. <a href="#install">How to install</a></span>
+			</p>
 		</div>
 	</div>
 	<Servers />
@@ -95,7 +97,7 @@
 </section>
 
 <section id="install" class="how" aria-labelledby="how-title">
-	<h2 id="how-title" {@attach reveal}>Installed in three steps</h2>
+	<h2 id="how-title" {@attach reveal}>Installed in four steps</h2>
 	<InstallFilm />
 </section>
 
@@ -114,10 +116,9 @@
 <section class="closing" aria-labelledby="closing-title">
 	<h2 id="closing-title" {@attach reveal}>Put it in your top bar</h2>
 	<p {@attach reveal}>
-		It’s free. Copy this into your terminal. You need macOS 14 or later, Xcode and
-		<a href={site.rex}>Rex</a>.
+		It’s free, and under 1 MB. You need macOS 14 or later and the <a href={site.rex}>Rex</a> terminal.
 	</p>
-	<InstallCommand />
+	<a class="solid" href={site.download}>Download for Mac</a>
 	<div class="mascot" {@attach reveal}><div class="pop"><Character /></div></div>
 </section>
 
@@ -267,6 +268,14 @@
 	.closing h2 {
 		color: var(--mint);
 		font-size: clamp(3.25rem, 9.6vw, 11rem);
+	}
+
+	.closing .solid {
+		min-height: 4rem;
+		padding-inline: 2rem;
+		background: var(--mint);
+		color: var(--forest);
+		font-size: 1.25rem;
 	}
 
 	.closing p {
